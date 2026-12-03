@@ -76,6 +76,7 @@ class AppIds:
     android: list[str] = field(default_factory=list)
     ios: list[str] = field(default_factory=list)
     windows_exe: list[str] = field(default_factory=list)
+    windows_appx: list[str] = field(default_factory=list)
     macos_bundle: list[str] = field(default_factory=list)
     linux_paths: list[str] = field(default_factory=list)
 
@@ -96,12 +97,13 @@ def vendors_to_entries(vendors: Iterable[dict], tier: str) -> tuple[list[Entry],
                 added=str(v.get("added", date.today().isoformat())),
                 note=v.get("note", ""),
             ))
-        if any(v.get(k) for k in ("android", "ios", "windows_exe", "macos_bundle", "linux_paths")):
+        if any(v.get(k) for k in ("android", "ios", "windows_exe", "windows_appx", "macos_bundle", "linux_paths")):
             apps.append(AppIds(
                 vendor=v["vendor"], type=v.get("type", "chat"), tier=tier,
                 verified=bool(v.get("verified_ids", True)),
                 android=v.get("android", []), ios=v.get("ios", []),
-                windows_exe=v.get("windows_exe", []), macos_bundle=v.get("macos_bundle", []),
+                windows_exe=v.get("windows_exe", []), windows_appx=v.get("windows_appx", []),
+                macos_bundle=v.get("macos_bundle", []),
                 linux_paths=v.get("linux_paths", []),
             ))
     return entries, apps

@@ -14,8 +14,9 @@ vendors:
     domains: [chatgpt.com, chat.openai.com, openai.com, api.openai.com, platform.openai.com, sora.com, sora.chatgpt.com, oaistatic.com, oaiusercontent.com, cdn.openai.com, auth.openai.com, ab.chatgpt.com]
     android: [com.openai.chatgpt]
     ios: [com.openai.chat]
-    windows_exe: [ChatGPT.exe]
+    windows_exe: [ChatGPT.exe, Codex.exe]
     macos_bundle: [com.openai.chat]
+    windows_appx: [OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0]
     source: vendor-site
     added: 2026-12-02
 
@@ -24,7 +25,7 @@ vendors:
     domains: [claude.ai, claude.com, anthropic.com, api.anthropic.com, console.anthropic.com]
     android: [com.anthropic.claude]
     ios: [com.anthropic.claude]
-    windows_exe: [Claude.exe]
+    windows_exe: [Claude.exe, claude.exe]
     macos_bundle: [com.anthropic.claudefordesktop]
     source: vendor-site
     added: 2026-12-02
@@ -35,6 +36,7 @@ vendors:
     android: [com.google.android.apps.bard]
     ios: [com.google.Gemini]
     verified_ids: false
+    windows_appx: [Google.Gemini_qnqfwqz9ss9g0]
     source: vendor-site
     added: 2026-12-02
     note: Gemini inside Gmail, Docs and Android assistant is handled by OS policy, not DNS.
@@ -53,6 +55,7 @@ vendors:
     ios: [com.microsoft.copilot]
     verified_ids: false
     windows_exe: [Copilot.exe]
+    windows_appx: [Microsoft.Copilot_8wekyb3d8bbwe]
     source: vendor-site
     added: 2026-12-02
     note: Copilot in Windows, Office and Edge is disabled by Group Policy; Bing Chat sits on bing.com and is blocked by SNI path rules, not DNS.
@@ -62,6 +65,8 @@ vendors:
     domains: [perplexity.ai, api.perplexity.ai, pplx.ai, perplexity.com]
     android: [ai.perplexity.app.android]
     ios: [ai.perplexity.app]
+    windows_exe: [Perplexity.exe]
+    windows_appx: [PerplexityAI.Perplexity_1t6tex2qbnjt4]
     source: vendor-site
     added: 2026-12-02
 
@@ -71,6 +76,7 @@ vendors:
     android: [ai.x.grok]
     ios: [ai.x.grok]
     verified_ids: false
+    windows_exe: [Grok.exe]
     source: vendor-site
     added: 2026-12-02
     note: Grok inside the X app uses x.com API paths; blocked by SNI path rule only.
@@ -89,6 +95,7 @@ vendors:
     android: [ai.mistral.chat]
     ios: [ai.mistral.chat]
     verified_ids: false
+    windows_exe: ["Le Chat.exe"]
     source: vendor-site
     added: 2026-12-02
 
@@ -106,6 +113,7 @@ vendors:
     domains: [character.ai, c.ai, beta.character.ai, plus.character.ai]
     android: [ai.character.app]
     ios: [ai.character.app]
+    windows_exe: [Character.AI.exe]
     source: vendor-site
     added: 2026-12-02
 
@@ -293,6 +301,7 @@ vendors:
   - vendor: Windsurf (Codeium)
     type: coding
     domains: [codeium.com, windsurf.com, server.codeium.com]
+    windows_exe: [Windsurf.exe]
     source: vendor-site
     added: 2026-12-02
 
@@ -438,6 +447,7 @@ vendors:
   - vendor: Jan
     type: local
     domains: [jan.ai]
+    windows_exe: [Jan.exe, jan.exe]
     source: vendor-site
     added: 2026-12-02
 

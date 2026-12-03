@@ -177,6 +177,7 @@ def export(payload: dict, out_dir: str = "dist", sign_it: bool = True) -> list[P
         "android_packages.txt": sorted({x for a in apps for x in a["android"]}),
         "ios_bundles.txt": sorted({x for a in apps for x in a["ios"]}),
         "windows_exes.txt": sorted({x for a in apps for x in a["windows_exe"]}),
+        "windows_appx.txt": sorted({x for a in apps for x in a["windows_appx"]}),
         "macos_bundles.txt": sorted({x for a in apps for x in a["macos_bundle"]}),
         "linux_paths.txt": sorted({x for a in apps for x in a["linux_paths"]}),
     }
