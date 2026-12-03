@@ -1,0 +1,43 @@
+# On every push to main that touches data/ or config: build, sign with the key in
+# repository secrets, and publish dist/ to the `published` branch (served by GitHub Pages
+# or synced to S3/R2). Devices fetch blocklist.json from there.
+name: Publish list
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "config.yaml", "noai/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Restore signing key from secret
+        run: |
+          mkdir -p keys
+          printf '%s' "${{ secrets.NOAI_SIGNING_KEY }}" > keys/noai_signing.key
+          printf '%s' "${{ secrets.NOAI_SIGNING_PUB }}" > keys/noai_signing.pub
+          chmod 600 keys/noai_signing.key
+      - run: python -m noai build --out dist
+      - run: python -m noai verify dist/blocklist.json
+      - name: Publish dist/ to the published branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: published
+          force_orphan: true
+      - name: Optional sync to S3 (set AWS secrets to enable)
+        if: ${{ secrets.AWS_ACCESS_KEY_ID != '' }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ca-central-1
+        run: aws s3 sync dist/ s3://${{ secrets.NOAI_BUCKET }}/ --delete --cache-control max-age=3600

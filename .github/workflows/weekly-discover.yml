@@ -1,0 +1,33 @@
+# Runs every Monday 06:00 UTC: refreshes community sources, resolves hosts,
+# and opens a pull request with anything new in data/candidates.yaml for you to review.
+name: Weekly discovery
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m noai build --resolve --no-sign --out /tmp/dist
+      - name: Show queue
+        run: python -m noai review list || true
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: discovery/weekly
+          title: "Weekly discovery: review new candidate hosts"
+          commit-message: "chore: weekly discovery candidates"
+          body: |
+            New hosts found by discovery are in `data/candidates.yaml`.
+            Approve: `python -m noai review approve <host> --vendor X --type chat`
+            Reject:  `python -m noai review reject <host> --reason "..."`
+            Then push to this branch and merge.
+          add-paths: data/candidates.yaml
