@@ -185,6 +185,39 @@ def export(payload: dict, out_dir: str = "dist", sign_it: bool = True) -> list[P
         (out / fn).write_text("\n".join(items) + ("\n" if items else ""))
         written.append(out / fn)
 
+    # Index page for the published site (GitHub Pages root)
+    c = payload["counts"]
+    files = [("blocklist.json", "Signed master list (JSON): entries, app IDs, path rules, OS policies"),
+             ("blocklist.payload.json", "Canonical payload bytes (what the app verifies)"),
+             ("blocklist.sig", "Ed25519 signature of the payload (base64)"),
+             ("standard.domains.txt", "Standard profile, plain domains: NextDNS, DNSFilter, UniFi, Cloudflare Gateway"),
+             ("standard.hosts", "Standard profile, hosts format: Pi-hole, AdGuard Home, Windows hosts"),
+             ("standard.adblock.txt", "Standard profile, ||domain^ format: uBlock, AdGuard, NextDNS denylist"),
+             ("education.domains.txt", "Education profile (writing aids allowed)"),
+             ("strict.domains.txt", "Strict profile (adds community entries)"),
+             ("android_packages.txt", "Android package IDs"), ("ios_bundles.txt", "iOS bundle IDs"),
+             ("windows_exes.txt", "Windows executables"), ("windows_appx.txt", "Windows Store package families"),
+             ("macos_bundles.txt", "macOS bundle IDs"), ("linux_paths.txt", "Linux binary paths"), ("REPORT.md", "Build report")]
+    rows = "".join(f"<tr><td><a href='{f}'>{f}</a></td><td>{d}</td></tr>" for f, d in files if (out / f).exists())
+    (out / "index.html").write_text(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{payload['name']}</title>
+<style>body{{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#14233A;line-height:1.5}}
+h1{{letter-spacing:-.5px}} table{{border-collapse:collapse;width:100%}} td{{padding:8px 10px;border-bottom:1px solid #E3E8EF;vertical-align:top}}
+code{{background:#F1F4F8;padding:2px 6px;border-radius:6px}} .m{{color:#5B6B82}} a{{color:#2F80ED}}</style></head><body>
+<h1>{payload['name']}</h1>
+<p class="m">Version <code>{payload['version']}</code> · published {payload['published_at']} · {c['total']} domains
+(core {c['by_tier'].get('core',0)}, approved {c['by_tier'].get('approved',0)}, community {c['by_tier'].get('community',0)}) · {c['vendors']} vendors · by {payload.get('publisher','')}</p>
+<p>A reviewed, signed list of AI chatbots, apps, API hosts and built-in assistants, for device-level blocking. Shared platform domains (google.com, microsoft.com) are never listed; only the exact AI hosts. Updated daily; new vendors are reviewed by a person before they ship.</p>
+<h2>Files</h2><table>{rows}</table>
+<h2>Use it</h2>
+<ul><li><b>NextDNS:</b> Denylist → paste the contents of <code>standard.domains.txt</code> (or use the API).</li>
+<li><b>Pi-hole / AdGuard Home:</b> add <code>standard.hosts</code> as a blocklist URL.</li>
+<li><b>UniFi / Cloudflare Gateway / DNSFilter:</b> import <code>standard.domains.txt</code> as a custom category.</li>
+<li><b>Apps:</b> fetch <code>blocklist.payload.json</code> and <code>blocklist.sig</code>, verify with the publisher's Ed25519 public key, then apply.</li></ul>
+<p class="m">Source and issues: <a href="https://github.com/slash32it-a11y/noai-blocklist">github.com/slash32it-a11y/noai-blocklist</a> · the open list behind <b>AI Fence</b> · <a href="https://slash32.ca">Slash32</a></p>
+</body></html>""")
+    written.append(out / "index.html")
+
     # Review report
     rep = out / "REPORT.md"
     c = payload["counts"]
