@@ -151,6 +151,12 @@ def export(payload: dict, out_dir: str = "dist", sign_it: bool = True) -> list[P
     written.append(p)
     if signed["signature"] and not verify(signed):
         raise BuildError("signature failed to verify after signing")
+    # Detached form for apps: exact canonical bytes + base64 signature. Apps verify the bytes
+    # as downloaded, so no JSON canonicalisation is needed on the device.
+    from .sign import canonical
+    (out / "blocklist.payload.json").write_bytes(canonical(payload))
+    (out / "blocklist.sig").write_text(signed["signature"]["sig"] if signed["signature"] else "")
+    written += [out / "blocklist.payload.json", out / "blocklist.sig"]
 
     entries = payload["entries"]
     prof = payload["profiles"]
