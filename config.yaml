@@ -1,6 +1,6 @@
 list_name: NoAI block list
 publisher: Slash32
-homepage: https://slash32.ca/noai
+homepage: https://aifence.ca
 
 # Community sources: pulled on every build, merged at tier "community" and tagged.
 # They never override core, never touch protected, and never add OS policies.

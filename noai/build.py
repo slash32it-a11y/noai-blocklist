@@ -123,6 +123,7 @@ def build(config_path: str = "config.yaml", data_dir: str = "data", do_resolve: 
         "name": cfg.get("list_name", "NoAI block list"),
         "publisher": cfg.get("publisher", ""),
         "homepage": cfg.get("homepage", ""),
+        "license": "CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/ — credit: NoAI block list by Slash32, https://aifence.ca",
         "generator_version": __version__,
         "version": datetime.now(timezone.utc).strftime("%Y.%m.%d.%H%M"),
         "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -164,7 +165,8 @@ def export(payload: dict, out_dir: str = "dist", sign_it: bool = True) -> list[P
         sel = [e for e in entries if e["tier"] in rules["tiers"] and e["type"] not in rules.get("exclude_types", [])]
         doms = sorted({e["domain"] for e in sel})
         hdr = (f"# {payload['name']} — profile {name} — v{payload['version']}\n"
-               f"# {len(doms)} domains. Verify against blocklist.json signature before use.\n")
+               f"# {len(doms)} domains. Verify against blocklist.json signature before use.\n"
+               f"# Licence: CC BY-NC-SA 4.0 (non-commercial, credit 'NoAI block list by Slash32, https://aifence.ca'). Commercial use: hello@aifence.ca\n")
         (out / f"{name}.domains.txt").write_text(hdr + "\n".join(doms) + "\n")
         (out / f"{name}.hosts").write_text(hdr + "".join(f"0.0.0.0 {d}\n" for d in doms))
         # Pi-hole / AdGuard / NextDNS denylist (wildcard style)
@@ -214,7 +216,8 @@ code{{background:#F1F4F8;padding:2px 6px;border-radius:6px}} .m{{color:#5B6B82}}
 <li><b>Pi-hole / AdGuard Home:</b> add <code>standard.hosts</code> as a blocklist URL.</li>
 <li><b>UniFi / Cloudflare Gateway / DNSFilter:</b> import <code>standard.domains.txt</code> as a custom category.</li>
 <li><b>Apps:</b> fetch <code>blocklist.payload.json</code> and <code>blocklist.sig</code>, verify with the publisher's Ed25519 public key, then apply.</li></ul>
-<p class="m">Source and issues: <a href="https://github.com/slash32it-a11y/noai-blocklist">github.com/slash32it-a11y/noai-blocklist</a> · the open list behind <b>AI Fence</b> · <a href="https://slash32.ca">Slash32</a></p>
+<p class="m">Licence: data <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> (free for homes, schools and internal use; commercial use needs a licence, hello@aifence.ca) · generator code MIT.</p>
+<p class="m">Source and issues: <a href="https://github.com/slash32it-a11y/noai-blocklist">github.com/slash32it-a11y/noai-blocklist</a> · the open list behind <a href="https://aifence.ca">AI Fence</a> · <a href="https://slash32.ca">Slash32</a></p>
 </body></html>""")
     written.append(out / "index.html")
 

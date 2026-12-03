@@ -83,3 +83,7 @@ Add a block to `data/core.yaml`:
 ```
 
 Run the tests. If NewBot shares a domain with something on the protected list, the build will tell you.
+
+## Licence
+
+Generator code: MIT. List data: CC BY-NC-SA 4.0 — free for homes, schools, non-profits and internal company use with credit; commercial resale or bundling into a paid product needs a licence (hello@aifence.ca). See `LICENSE` and `DATA-LICENSE.md`.
