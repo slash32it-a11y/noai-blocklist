@@ -453,6 +453,661 @@ vendors:
 
 # SNI/path rules: hosts that cannot be DNS-blocked because they share a domain with
 # a service that must stay open. Enforced by the SNI/HTTP layer on each OS where possible.
+  # ---------------------------------------------------------------- added 2026-12-03: coverage expansion
+  # Homework solvers and AI tutors (blocked in every profile, including education)
+  - vendor: Gauth (ByteDance)
+    type: homework
+    domains: [gauthmath.com, gauth.ai]
+    android: [com.education.android.h.intelligent]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Question.AI
+    type: homework
+    domains: [questionai.com, question.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Photomath (Google)
+    type: homework
+    domains: [photomath.com, photomath.net]
+    android: [com.microblink.photomath]
+    ios: [com.microblink.PhotoMath]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Socratic (Google)
+    type: homework
+    domains: [socratic.org]
+    android: [org.socratic.android]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: StudyX
+    type: homework
+    domains: [studyx.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Smodin
+    type: homework
+    domains: [smodin.io]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Caktus AI
+    type: homework
+    domains: [caktus.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: EssayGenius
+    type: homework
+    domains: [essaygenius.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Textero
+    type: homework
+    domains: [textero.ai]
+    source: vendor-site
+    added: 2026-12-03
+
+  # AI-detector bypass / humanizers (blocked in every profile)
+  - vendor: Undetectable AI
+    type: humanizer
+    domains: [undetectable.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: StealthGPT
+    type: humanizer
+    domains: [stealthgpt.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Humbot
+    type: humanizer
+    domains: [humbot.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: WriteHuman
+    type: humanizer
+    domains: [writehuman.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: BypassGPT
+    type: humanizer
+    domains: [bypassgpt.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: HIX.AI
+    type: humanizer
+    domains: [hix.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: GPTinf
+    type: humanizer
+    domains: [gptinf.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Phrasly
+    type: humanizer
+    domains: [phrasly.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Netus AI
+    type: humanizer
+    domains: [netus.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Walter Writes
+    type: humanizer
+    domains: [walterwrites.ai]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Writing generators (type writing: allowed by the education profile, blocked elsewhere)
+  - vendor: Writesonic
+    type: writing
+    domains: [writesonic.com, chatsonic.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Rytr
+    type: writing
+    domains: [rytr.me]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Sudowrite
+    type: writing
+    domains: [sudowrite.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: NovelAI
+    type: writing
+    domains: [novelai.net]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Wordtune
+    type: writing
+    domains: [wordtune.com]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Chat front-ends, aggregators and regional chatbots
+  - vendor: Monica
+    type: chat
+    domains: [monica.im]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Sider
+    type: chat
+    domains: [sider.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Merlin
+    type: chat
+    domains: [getmerlin.in]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: ChatHub
+    type: chat
+    domains: [chathub.gg]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: TypingMind
+    type: chat
+    domains: [typingmind.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: DeepAI
+    type: chat
+    domains: [deepai.org]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Venice
+    type: chat
+    domains: [venice.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Mammouth
+    type: chat
+    domains: [mammouth.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: AI Chatting
+    type: chat
+    domains: [aichatting.net]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Zhipu (ChatGLM / Z.ai)
+    type: chat
+    domains: [chatglm.cn, zhipuai.cn, bigmodel.cn, z.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Baidu Ernie
+    type: chat
+    domains: [yiyan.baidu.com, qianfan.baidubce.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Tencent Yuanbao / Hunyuan
+    type: chat
+    domains: [yuanbao.tencent.com, hunyuan.tencent.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: iFlytek Spark
+    type: chat
+    domains: [xinghuo.xfyun.cn]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: MiniMax / Hailuo
+    type: chat
+    domains: [hailuoai.com, hailuoai.video, minimax.io, minimaxi.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Baichuan
+    type: chat
+    domains: [baichuan-ai.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: StepFun
+    type: chat
+    domains: [stepfun.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Naver Clova X
+    type: chat
+    domains: [clova-x.naver.com]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Image generators
+  - vendor: Playground
+    type: image
+    domains: [playground.com, playgroundai.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: NightCafe
+    type: image
+    domains: [nightcafe.studio]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Craiyon
+    type: image
+    domains: [craiyon.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Civitai
+    type: image
+    domains: [civitai.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Lexica
+    type: image
+    domains: [lexica.art]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: getimg
+    type: image
+    domains: [getimg.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Artbreeder
+    type: image
+    domains: [artbreeder.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Dream by WOMBO
+    type: image
+    domains: [dream.ai, wombo.ai]
+    android: [com.womboai.wombodream]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Krea
+    type: image
+    domains: [krea.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Recraft
+    type: image
+    domains: [recraft.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Black Forest Labs (FLUX)
+    type: image
+    domains: [bfl.ai, blackforestlabs.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: fal
+    type: api
+    domains: [fal.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Replicate
+    type: api
+    domains: [replicate.com]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Video generators
+  - vendor: HeyGen
+    type: video
+    domains: [heygen.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Synthesia
+    type: video
+    domains: [synthesia.io]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Vidu
+    type: video
+    domains: [vidu.com, vidu.studio]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: invideo AI
+    type: video
+    domains: [invideo.io]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Pictory
+    type: video
+    domains: [pictory.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: D-ID
+    type: video
+    domains: [d-id.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Hedra
+    type: video
+    domains: [hedra.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Higgsfield
+    type: video
+    domains: [higgsfield.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Captions
+    type: video
+    domains: [captions.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: OpusClip
+    type: video
+    domains: [opus.pro]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Voice and music
+  - vendor: Murf
+    type: voice
+    domains: [murf.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Play.ht
+    type: voice
+    domains: [play.ht]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Fish Audio
+    type: voice
+    domains: [fish.audio]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Resemble AI
+    type: voice
+    domains: [resemble.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: AIVA
+    type: music
+    domains: [aiva.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Mubert
+    type: music
+    domains: [mubert.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Boomy
+    type: music
+    domains: [boomy.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Riffusion
+    type: music
+    domains: [riffusion.com]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Companion / roleplay apps
+  - vendor: Kindroid
+    type: companion
+    domains: [kindroid.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: CrushOn
+    type: companion
+    domains: [crushon.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: SpicyChat
+    type: companion
+    domains: [spicychat.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Anima
+    type: companion
+    domains: [myanima.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Paradot
+    type: companion
+    domains: [paradot.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Dippy
+    type: companion
+    domains: [dippy.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: PolyBuzz
+    type: companion
+    domains: [polybuzz.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Botify AI
+    type: companion
+    domains: [botify.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Moemate
+    type: companion
+    domains: [moemate.io]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Joyland
+    type: companion
+    domains: [joyland.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Sakura FM
+    type: companion
+    domains: [sakura.fm]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Coding assistants and app builders
+  - vendor: Replit
+    type: coding
+    domains: [replit.com, replit.dev, replit.app]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Lovable
+    type: coding
+    domains: [lovable.dev, lovable.app]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Bolt
+    type: coding
+    domains: [bolt.new]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: v0 (Vercel)
+    type: coding
+    domains: [v0.dev, v0.app]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Tabnine
+    type: coding
+    domains: [tabnine.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Devin (Cognition)
+    type: coding
+    domains: [devin.ai, cognition.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Sourcegraph Cody
+    type: coding
+    domains: [sourcegraph.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Continue
+    type: coding
+    domains: [continue.dev]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Aider
+    type: coding
+    domains: [aider.chat]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Cline
+    type: coding
+    domains: [cline.bot]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Augment Code
+    type: coding
+    domains: [augmentcode.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Blackbox AI
+    type: coding
+    domains: [blackbox.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Base44
+    type: coding
+    domains: [base44.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Emergent
+    type: coding
+    domains: [emergent.sh]
+    source: vendor-site
+    added: 2026-12-03
+
+  # AI search
+  - vendor: Andi
+    type: search
+    domains: [andisearch.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: iAsk
+    type: search
+    domains: [iask.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Komo
+    type: search
+    domains: [komo.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Exa
+    type: search
+    domains: [exa.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Felo
+    type: search
+    domains: [felo.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Liner
+    type: search
+    domains: [getliner.com]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Meeting and note takers
+  - vendor: Fathom
+    type: meeting
+    domains: [fathom.video]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: tl;dv
+    type: meeting
+    domains: [tldv.io]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Read AI
+    type: meeting
+    domains: [read.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Notta
+    type: meeting
+    domains: [notta.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Granola
+    type: meeting
+    domains: [granola.ai]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Model APIs and inference gateways (catch apps and scripts that bypass the chat sites)
+  - vendor: Fireworks AI
+    type: api
+    domains: [fireworks.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: DeepInfra
+    type: api
+    domains: [deepinfra.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Cerebras
+    type: api
+    domains: [cerebras.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: SambaNova
+    type: api
+    domains: [sambanova.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Novita
+    type: api
+    domains: [novita.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Hyperbolic
+    type: api
+    domains: [hyperbolic.xyz]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Lepton
+    type: api
+    domains: [lepton.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Baseten
+    type: api
+    domains: [baseten.co]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: AI21 Labs
+    type: api
+    domains: [ai21.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Aleph Alpha
+    type: api
+    domains: [aleph-alpha.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Reka
+    type: api
+    domains: [reka.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: NVIDIA NIM
+    type: api
+    domains: [build.nvidia.com, integrate.api.nvidia.com]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Azure OpenAI
+    type: api
+    domains: [openai.azure.com]
+    source: vendor-site
+    added: 2026-12-03
+
+  # Local-model front ends (desktop apps that still fetch models from these hosts)
+  - vendor: GPT4All (Nomic)
+    type: local
+    domains: [gpt4all.io, nomic.ai]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: Msty
+    type: local
+    domains: [msty.app]
+    source: vendor-site
+    added: 2026-12-03
+  - vendor: AnythingLLM
+    type: local
+    domains: [anythingllm.com]
+    source: vendor-site
+    added: 2026-12-03
+
 path_rules:
   - host: bing.com
     paths: ["/chat", "/images/create", "/copilot"]

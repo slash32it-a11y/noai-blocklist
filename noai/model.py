@@ -9,7 +9,7 @@ from typing import Iterable
 TYPES = {
     "chat", "api", "image", "video", "voice", "music", "coding", "companion",
     "search", "writing", "meeting", "local", "platform", "embedded",
-    "generated-content",
+    "generated-content", "homework", "humanizer",
 }
 TIERS = ("core", "approved", "community", "candidate")
 
