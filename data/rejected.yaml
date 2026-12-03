@@ -1,0 +1,5 @@
+# Domains reviewed and rejected (false positives). They are never re-queued.
+rejected:
+  - domain: example-not-ai.ai
+    reason: ".ai TLD but a design agency"
+    date: 2026-12-02

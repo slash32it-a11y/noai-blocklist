@@ -1,0 +1,67 @@
+"""noai command line."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import build as b, review, sign
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="noai", description="NoAI block list generator")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    k = sub.add_parser("keygen", help="create the Ed25519 signing key pair in ./keys")
+    k.add_argument("--force", action="store_true")
+
+    bl = sub.add_parser("build", help="build, sign and export the list")
+    bl.add_argument("--resolve", action="store_true", help="resolve hosts and discover siblings (needs DNS)")
+    bl.add_argument("--no-fetch", action="store_true", help="skip community sources")
+    bl.add_argument("--no-sign", action="store_true")
+    bl.add_argument("--out", default="dist")
+
+    v = sub.add_parser("verify", help="verify a signed blocklist.json")
+    v.add_argument("path")
+
+    r = sub.add_parser("review", help="manage the candidate queue")
+    rs = r.add_subparsers(dest="rcmd", required=True)
+    rs.add_parser("list")
+    ra = rs.add_parser("approve")
+    ra.add_argument("domain"); ra.add_argument("--vendor", required=True); ra.add_argument("--type", required=True)
+    ra.add_argument("--note", default="")
+    rr = rs.add_parser("reject")
+    rr.add_argument("domain"); rr.add_argument("--reason", required=True)
+
+    a = ap.parse_args(argv)
+
+    if a.cmd == "keygen":
+        priv, pub = sign.keygen(a.force)
+        print(f"private key: {priv}\npublic key:  {pub}  (ship this one inside the app)")
+    elif a.cmd == "build":
+        payload = b.build(do_resolve=a.resolve, fetch=not a.no_fetch)
+        files = b.export(payload, a.out, sign_it=not a.no_sign)
+        c = payload["counts"]
+        print(f"v{payload['version']}: {c['total']} domains "
+              f"(core {c['by_tier'].get('core',0)}, approved {c['by_tier'].get('approved',0)}, "
+              f"community {c['by_tier'].get('community',0)}), {c['vendors']} vendors")
+        for f in files:
+            print("  wrote", f)
+        if payload["discovered_pending_review"]:
+            print(f"  {len(payload['discovered_pending_review'])} new hosts queued in data/candidates.yaml")
+    elif a.cmd == "verify":
+        ok = sign.verify(json.load(open(a.path)))
+        print("signature OK" if ok else "SIGNATURE INVALID")
+        sys.exit(0 if ok else 1)
+    elif a.cmd == "review":
+        if a.rcmd == "list":
+            for c in review.pending():
+                print(f"{c['domain']:40} {c['source']:12} {c['found']}  {c['reason']}")
+        elif a.rcmd == "approve":
+            review.approve(a.domain, a.vendor, a.type, a.note); print("approved", a.domain)
+        elif a.rcmd == "reject":
+            review.reject(a.domain, a.reason); print("rejected", a.domain)
+
+
+if __name__ == "__main__":
+    main()

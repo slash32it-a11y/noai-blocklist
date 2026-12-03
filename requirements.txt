@@ -1,0 +1,4 @@
+pyyaml>=6.0
+cryptography>=42.0
+dnspython>=2.6
+pytest>=8.0

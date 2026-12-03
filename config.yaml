@@ -1,0 +1,34 @@
+list_name: NoAI block list
+publisher: Slash32
+homepage: https://slash32.ca/noai
+
+# Community sources: pulled on every build, merged at tier "community" and tagged.
+# They never override core, never touch protected, and never add OS policies.
+sources:
+  - id: laylavish-noai
+    url: https://raw.githubusercontent.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist/main/noai_hosts.txt
+    format: hosts
+    type_default: generated-content
+    enabled: true
+    note: Mostly sites that publish AI-generated content plus many AI tools. Tagged so the strict profile uses it and the standard profile does not.
+
+# Profiles decide which tiers and types a device applies.
+profiles:
+  standard:
+    tiers: [core, approved]
+    exclude_types: []
+  strict:
+    tiers: [core, approved, community]
+    exclude_types: []
+  education:
+    tiers: [core, approved]
+    exclude_types: [writing]   # schools often allow Grammarly-type tools
+
+# Discovery: subdomain prefixes tried against each core domain when --resolve is on.
+discovery_prefixes: [api, app, chat, www, cdn, auth, assets, static, beta, labs]
+
+# Resolution
+resolve_timeout_s: 3
+dead_after_days: 30   # drop an entry that has failed to resolve for this long
+
+output_dir: dist

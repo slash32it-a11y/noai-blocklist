@@ -1,0 +1,493 @@
+# NoAI core block list — hand-verified vendor entries. Tier: core (always blocked).
+# Every entry must have: vendor, type, domains, source, added. Unverified app IDs are
+# marked verified: false and must be confirmed on a real device before they leave review.
+#
+# types: chat | api | image | video | voice | music | coding | companion | search |
+#        writing | meeting | local | platform | embedded
+#
+# Rule: never list a shared parent domain (google.com, microsoft.com, cloudflare.com).
+# List the exact AI host. See data/protected.yaml for the enforced never-block list.
+
+vendors:
+  - vendor: OpenAI
+    type: chat
+    domains: [chatgpt.com, chat.openai.com, openai.com, api.openai.com, platform.openai.com, sora.com, sora.chatgpt.com, oaistatic.com, oaiusercontent.com, cdn.openai.com, auth.openai.com, ab.chatgpt.com]
+    android: [com.openai.chatgpt]
+    ios: [com.openai.chat]
+    windows_exe: [ChatGPT.exe]
+    macos_bundle: [com.openai.chat]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Anthropic
+    type: chat
+    domains: [claude.ai, claude.com, anthropic.com, api.anthropic.com, console.anthropic.com]
+    android: [com.anthropic.claude]
+    ios: [com.anthropic.claude]
+    windows_exe: [Claude.exe]
+    macos_bundle: [com.anthropic.claudefordesktop]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Google Gemini
+    type: chat
+    domains: [gemini.google.com, bard.google.com, aistudio.google.com, generativelanguage.googleapis.com, notebooklm.google.com, labs.google, deepmind.google, gemini.google]
+    android: [com.google.android.apps.bard]
+    ios: [com.google.Gemini]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+    note: Gemini inside Gmail, Docs and Android assistant is handled by OS policy, not DNS.
+
+  - vendor: Google Vertex AI
+    type: api
+    domains: [aiplatform.googleapis.com, us-central1-aiplatform.googleapis.com]
+    source: vendor-docs
+    added: 2026-12-02
+    note: API host used by third-party apps that embed Gemini. Blocking it kills AI inside those apps.
+
+  - vendor: Microsoft Copilot
+    type: chat
+    domains: [copilot.microsoft.com, copilot.cloud.microsoft, sydney.bing.com, copilot.com, m365copilot.com, designer.microsoft.com]
+    android: [com.microsoft.copilot]
+    ios: [com.microsoft.copilot]
+    verified_ids: false
+    windows_exe: [Copilot.exe]
+    source: vendor-site
+    added: 2026-12-02
+    note: Copilot in Windows, Office and Edge is disabled by Group Policy; Bing Chat sits on bing.com and is blocked by SNI path rules, not DNS.
+
+  - vendor: Perplexity
+    type: search
+    domains: [perplexity.ai, api.perplexity.ai, pplx.ai, perplexity.com]
+    android: [ai.perplexity.app.android]
+    ios: [ai.perplexity.app]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: xAI Grok
+    type: chat
+    domains: [grok.com, x.ai, api.x.ai, grok.x.ai]
+    android: [ai.x.grok]
+    ios: [ai.x.grok]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+    note: Grok inside the X app uses x.com API paths; blocked by SNI path rule only.
+
+  - vendor: DeepSeek
+    type: chat
+    domains: [deepseek.com, chat.deepseek.com, api.deepseek.com, deepseek.ai]
+    android: [com.deepseek.chat]
+    ios: [com.deepseek.chat]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Mistral
+    type: chat
+    domains: [mistral.ai, chat.mistral.ai, api.mistral.ai, console.mistral.ai]
+    android: [ai.mistral.chat]
+    ios: [ai.mistral.chat]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Meta AI
+    type: chat
+    domains: [meta.ai, ai.meta.com, llama.com]
+    android: [com.facebook.metaai]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+    note: Meta AI inside WhatsApp, Instagram and Messenger shares those apps' hosts; cannot be DNS-blocked without breaking them.
+
+  - vendor: Character.AI
+    type: companion
+    domains: [character.ai, c.ai, beta.character.ai, plus.character.ai]
+    android: [ai.character.app]
+    ios: [ai.character.app]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Replika
+    type: companion
+    domains: [replika.com, replika.ai]
+    android: [ai.replika.app]
+    ios: [ai.replika.app]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Poe (Quora)
+    type: chat
+    domains: [poe.com]
+    android: [com.poe.android]
+    ios: [com.quora.app.poe]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: You.com
+    type: search
+    domains: [you.com, api.you.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Pi (Inflection)
+    type: chat
+    domains: [pi.ai, inflection.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Hugging Face
+    type: platform
+    domains: [huggingface.co, hf.co, api-inference.huggingface.co]
+    source: vendor-site
+    added: 2026-12-02
+    note: Hosts HuggingChat and model downloads. Type platform so education plans can allow it.
+
+  - vendor: OpenRouter
+    type: api
+    domains: [openrouter.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Together AI
+    type: api
+    domains: [together.ai, api.together.xyz]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Groq
+    type: api
+    domains: [groq.com, api.groq.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Cohere
+    type: api
+    domains: [cohere.com, cohere.ai, api.cohere.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Jasper
+    type: writing
+    domains: [jasper.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Copy.ai
+    type: writing
+    domains: [copy.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Writer
+    type: writing
+    domains: [writer.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: QuillBot
+    type: writing
+    domains: [quillbot.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Grammarly
+    type: writing
+    domains: [grammarly.com, app.grammarly.com, api.grammarly.com]
+    android: [com.grammarly.android.keyboard]
+    ios: [com.grammarly.keyboard]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+    note: Schools may allow this; tagged writing so plans can exempt the type.
+
+  - vendor: Midjourney
+    type: image
+    domains: [midjourney.com, alpha.midjourney.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Stability AI
+    type: image
+    domains: [stability.ai, dreamstudio.ai, api.stability.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Leonardo.ai
+    type: image
+    domains: [leonardo.ai, app.leonardo.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Ideogram
+    type: image
+    domains: [ideogram.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Adobe Firefly
+    type: image
+    domains: [firefly.adobe.com]
+    source: vendor-site
+    added: 2026-12-02
+    note: Only the Firefly host. adobe.com stays open.
+
+  - vendor: Runway
+    type: video
+    domains: [runwayml.com, app.runwayml.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Pika
+    type: video
+    domains: [pika.art]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Luma
+    type: video
+    domains: [lumalabs.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Kling
+    type: video
+    domains: [klingai.com, kling.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: ElevenLabs
+    type: voice
+    domains: [elevenlabs.io, api.elevenlabs.io]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Suno
+    type: music
+    domains: [suno.com, suno.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Udio
+    type: music
+    domains: [udio.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: GitHub Copilot
+    type: coding
+    domains: [api.githubcopilot.com, copilot-proxy.githubusercontent.com, copilot-telemetry.githubusercontent.com]
+    source: vendor-docs
+    added: 2026-12-02
+    note: Only the Copilot hosts. github.com stays open.
+
+  - vendor: Cursor
+    type: coding
+    domains: [cursor.com, cursor.sh, api2.cursor.sh, api3.cursor.sh]
+    windows_exe: [Cursor.exe]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Windsurf (Codeium)
+    type: coding
+    domains: [codeium.com, windsurf.com, server.codeium.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Manus
+    type: chat
+    domains: [manus.im]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Genspark
+    type: search
+    domains: [genspark.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Kimi (Moonshot)
+    type: chat
+    domains: [kimi.com, kimi.moonshot.cn, moonshot.cn]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Qwen (Alibaba)
+    type: chat
+    domains: [qwen.ai, chat.qwen.ai, dashscope.aliyuncs.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Doubao (ByteDance)
+    type: chat
+    domains: [doubao.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Duck.ai
+    type: chat
+    domains: [duck.ai]
+    source: vendor-site
+    added: 2026-12-02
+    note: duckduckgo.com itself stays open; its /aichat path is blocked by SNI path rule.
+
+  - vendor: Brave Leo
+    type: embedded
+    domains: [ai-chat.bsg.brave.com]
+    source: vendor-docs
+    added: 2026-12-02
+
+  - vendor: Nomi
+    type: companion
+    domains: [nomi.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Chai
+    type: companion
+    domains: [chai-research.com, chai.ml]
+    android: [com.nexus.chai]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Janitor AI
+    type: companion
+    domains: [janitorai.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Candy.ai
+    type: companion
+    domains: [candy.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Talkie
+    type: companion
+    domains: [talkie-ai.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Otter.ai
+    type: meeting
+    domains: [otter.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Fireflies
+    type: meeting
+    domains: [fireflies.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Gamma
+    type: writing
+    domains: [gamma.app]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: ChatPDF
+    type: chat
+    domains: [chatpdf.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Consensus
+    type: search
+    domains: [consensus.app]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Elicit
+    type: search
+    domains: [elicit.com, elicit.org]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: SciSpace
+    type: search
+    domains: [scispace.com, typeset.io]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Phind
+    type: search
+    domains: [phind.com]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Ollama
+    type: local
+    domains: [ollama.com, ollama.ai, registry.ollama.ai]
+    windows_exe: [ollama.exe, "ollama app.exe"]
+    linux_paths: [/usr/local/bin/ollama, /usr/bin/ollama]
+    source: vendor-site
+    added: 2026-12-02
+    note: Local models run offline once downloaded; blocking the registry stops new pulls, the exe rule stops the runtime.
+
+  - vendor: LM Studio
+    type: local
+    domains: [lmstudio.ai]
+    windows_exe: ["LM Studio.exe"]
+    source: vendor-site
+    added: 2026-12-02
+
+  - vendor: Jan
+    type: local
+    domains: [jan.ai]
+    source: vendor-site
+    added: 2026-12-02
+
+# SNI/path rules: hosts that cannot be DNS-blocked because they share a domain with
+# a service that must stay open. Enforced by the SNI/HTTP layer on each OS where possible.
+path_rules:
+  - host: bing.com
+    paths: ["/chat", "/images/create", "/copilot"]
+    vendor: Microsoft Copilot
+  - host: www.bing.com
+    paths: ["/chat", "/images/create", "/copilot"]
+    vendor: Microsoft Copilot
+  - host: duckduckgo.com
+    paths: ["/aichat", "/?q=*&ia=chat"]
+    vendor: Duck.ai
+  - host: x.com
+    paths: ["/i/grok", "/i/api/2/grok"]
+    vendor: xAI Grok
+  - host: www.google.com
+    paths: ["/search?udm=50", "/search?*udm=50*"]
+    vendor: Google AI Mode
+    note: AI Overviews need the OS/browser policy layer; no path distinguishes them.
+
+# OS policies: built-in assistants with no network host to block. Applied by the native module.
+os_policies:
+  android:
+    - key: disable_assistant_role
+      value: com.google.android.apps.bard
+    - key: suspend_packages
+      value: [com.google.android.apps.bard]
+  ios_supervised:
+    - key: allowAssistant
+      value: false
+    - key: allowAppleIntelligence
+      value: false
+      note: Profile key name to confirm against the current Apple MDM reference.
+  windows:
+    - key: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot\TurnOffWindowsCopilot
+      value: 1
+    - key: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis
+      value: 1
+      note: Disables Recall.
+    - key: HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\Common\AI\TurnOffAIFeatures
+      value: 1
+      note: Office Copilot; confirm key against the current Office ADMX.
+    - key: HKLM\SOFTWARE\Policies\Microsoft\Edge\CopilotPageContext
+      value: 0
+  macos:
+    - key: allowAssistant
+      value: false
+    - key: allowAppleIntelligence
+      value: false
+      note: Confirm against the current Apple MDM reference.

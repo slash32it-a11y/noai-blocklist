@@ -1,0 +1,60 @@
+# Domains that must NEVER appear in the block list, nor be matched by any block entry
+# (as an exact host or as a parent). The build fails if any of these would be blocked.
+# Purpose: keep schools, email, logins, updates and search working while AI is blocked.
+
+protected:
+  # Core platforms (shared parents of blocked AI hosts)
+  - google.com
+  - www.google.com
+  - googleapis.com
+  - gstatic.com
+  - googleusercontent.com
+  - accounts.google.com
+  - microsoft.com
+  - login.microsoftonline.com
+  - office.com
+  - office365.com
+  - live.com
+  - outlook.com
+  - cloud.microsoft
+  - apple.com
+  - icloud.com
+  - github.com
+  - githubusercontent.com
+  - adobe.com
+  - cloudflare.com
+  - amazonaws.com
+  - akamaihd.net
+  - bing.com
+  - duckduckgo.com
+  - x.com
+  - twitter.com
+  - facebook.com
+  - whatsapp.net
+  - instagram.com
+  - aliyuncs.com
+  - brave.com
+
+  # Education
+  - classroom.google.com
+  - docs.google.com
+  - drive.google.com
+  - meet.google.com
+  - khanacademy.org
+  - wikipedia.org
+  - desmos.com
+  - quizlet.com
+  - kahoot.it
+  - canvas.instructure.com
+  - instructure.com
+  - blackboard.com
+  - d2l.com
+  - brightspace.com
+  - moodle.org
+  - teams.microsoft.com
+  - zoom.us
+
+  # Canada
+  - canada.ca
+  - ontario.ca
+  - gc.ca

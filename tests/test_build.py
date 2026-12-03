@@ -1,0 +1,75 @@
+"""Build safety tests. Run: python -m pytest -q"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+
+from noai import build as b, sign  # noqa: E402
+from noai.model import parent_chain  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def payload():
+    return b.build(fetch=False)
+
+
+def test_core_entries_validate(payload):
+    assert payload["counts"]["by_tier"]["core"] > 50
+
+
+def test_no_protected_host_blocked(payload):
+    protected = b.load_protected(ROOT / "data")
+    blocked = {e["domain"] for e in payload["entries"]}
+    for prot in protected:
+        assert prot not in blocked, f"protected {prot} is blocked"
+        for parent in parent_chain(prot)[1:]:
+            assert parent not in blocked, f"protected {prot} blocked via parent {parent}"
+
+
+def test_no_duplicate_domains(payload):
+    doms = [e["domain"] for e in payload["entries"]]
+    assert len(doms) == len(set(doms))
+
+
+def test_every_entry_has_provenance(payload):
+    for e in payload["entries"]:
+        assert e["vendor"] and e["source"] and e["added"] and e["type"], e
+
+
+def test_core_only_from_known_shared_parents_is_specific(payload):
+    """A core entry must never be a bare shared platform domain."""
+    shared = {"google.com", "microsoft.com", "apple.com", "github.com", "adobe.com", "cloudflare.com"}
+    for e in payload["entries"]:
+        if e["tier"] == "core":
+            assert e["domain"] not in shared
+
+
+def test_core_violation_fails_build(tmp_path, monkeypatch):
+    """If someone adds google.com to core, the build must refuse."""
+    from noai.model import Entry
+    bad = [Entry("google.com", "X", "chat", "core", "manual", "2026-12-02")]
+    with pytest.raises(b.BuildError):
+        b.enforce_protected(bad, {"google.com"})
+
+
+def test_signature_roundtrip(tmp_path, payload):
+    sign.KEY_DIR = tmp_path
+    sign.keygen()
+    signed = sign.sign(payload, tmp_path / "noai_signing.key")
+    assert sign.verify(signed, tmp_path / "noai_signing.pub")
+    signed["payload"]["entries"].append({"domain": "evil.example", "vendor": "x", "type": "chat",
+                                         "tier": "core", "source": "x", "added": "2026-12-02", "note": "", "last_resolved": None})
+    assert not sign.verify(signed, tmp_path / "noai_signing.pub")
+
+
+def test_profiles_exclude_types(payload):
+    edu = payload["profiles"]["education"]
+    sel = [e for e in payload["entries"] if e["tier"] in edu["tiers"] and e["type"] not in edu["exclude_types"]]
+    assert all(e["type"] != "writing" for e in sel)
+    assert any(e["domain"] == "chatgpt.com" for e in sel)
