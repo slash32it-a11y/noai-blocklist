@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoAI block list</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#14233A;line-height:1.5}
+h1{letter-spacing:-.5px} table{border-collapse:collapse;width:100%} td{padding:8px 10px;border-bottom:1px solid #E3E8EF;vertical-align:top}
+code{background:#F1F4F8;padding:2px 6px;border-radius:6px} .m{color:#5B6B82} a{color:#2F80ED}</style></head><body>
+<h1>NoAI block list</h1>
+<p class="m">Version <code>2026.12.04.1641</code> · published 2026-12-04T16:41:22+00:00 · 1363 domains
+(core 375, approved 0, community 988) · 304 vendors · by Slash32</p>
+<p>A reviewed, signed list of AI chatbots, apps, API hosts and built-in assistants, for device-level blocking. Shared platform domains (google.com, microsoft.com) are never listed; only the exact AI hosts. Updated daily; new vendors are reviewed by a person before they ship.</p>
+<h2>Files</h2><table><tr><td><a href='blocklist.json'>blocklist.json</a></td><td>Signed master list (JSON): entries, app IDs, path rules, OS policies</td></tr><tr><td><a href='blocklist.payload.json'>blocklist.payload.json</a></td><td>Canonical payload bytes (what the app verifies)</td></tr><tr><td><a href='blocklist.sig'>blocklist.sig</a></td><td>Ed25519 signature of the payload (base64)</td></tr><tr><td><a href='standard.domains.txt'>standard.domains.txt</a></td><td>Standard profile, plain domains: NextDNS, DNSFilter, UniFi, Cloudflare Gateway</td></tr><tr><td><a href='standard.hosts'>standard.hosts</a></td><td>Standard profile, hosts format: Pi-hole, AdGuard Home, Windows hosts</td></tr><tr><td><a href='standard.adblock.txt'>standard.adblock.txt</a></td><td>Standard profile, ||domain^ format: uBlock, AdGuard, NextDNS denylist</td></tr><tr><td><a href='education.domains.txt'>education.domains.txt</a></td><td>Education profile (writing aids allowed)</td></tr><tr><td><a href='strict.domains.txt'>strict.domains.txt</a></td><td>Strict profile (adds community entries)</td></tr><tr><td><a href='android_packages.txt'>android_packages.txt</a></td><td>Android package IDs</td></tr><tr><td><a href='ios_bundles.txt'>ios_bundles.txt</a></td><td>iOS bundle IDs</td></tr><tr><td><a href='windows_exes.txt'>windows_exes.txt</a></td><td>Windows executables</td></tr><tr><td><a href='windows_appx.txt'>windows_appx.txt</a></td><td>Windows Store package families</td></tr><tr><td><a href='macos_bundles.txt'>macos_bundles.txt</a></td><td>macOS bundle IDs</td></tr><tr><td><a href='linux_paths.txt'>linux_paths.txt</a></td><td>Linux binary paths</td></tr></table>
+<h2>Use it</h2>
+<ul><li><b>NextDNS:</b> Denylist → paste the contents of <code>standard.domains.txt</code> (or use the API).</li>
+<li><b>Pi-hole / AdGuard Home:</b> add <code>standard.hosts</code> as a blocklist URL.</li>
+<li><b>UniFi / Cloudflare Gateway / DNSFilter:</b> import <code>standard.domains.txt</code> as a custom category.</li>
+<li><b>Apps:</b> fetch <code>blocklist.payload.json</code> and <code>blocklist.sig</code>, verify with the publisher's Ed25519 public key, then apply.</li></ul>
+<p class="m">Licence: data <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> (free for homes, schools and internal use; commercial use needs a licence, hello@aifence.ca) · generator code MIT.</p>
+<p class="m">Source and issues: <a href="https://github.com/slash32it-a11y/noai-blocklist">github.com/slash32it-a11y/noai-blocklist</a> · the open list behind <a href="https://aifence.ca">AI Fence</a> · <a href="https://slash32.ca">Slash32</a></p>
+</body></html>

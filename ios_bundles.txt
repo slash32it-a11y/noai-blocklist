@@ -1,0 +1,13 @@
+ai.character.app
+ai.mistral.chat
+ai.perplexity.app
+ai.replika.app
+ai.x.grok
+com.anthropic.claude
+com.deepseek.chat
+com.google.Gemini
+com.grammarly.keyboard
+com.microblink.PhotoMath
+com.microsoft.copilot
+com.openai.chat
+com.quora.app.poe

@@ -1,0 +1,16 @@
+Character.AI.exe
+ChatGPT.exe
+Claude.exe
+Codex.exe
+Copilot.exe
+Cursor.exe
+Grok.exe
+Jan.exe
+LM Studio.exe
+Le Chat.exe
+Perplexity.exe
+Windsurf.exe
+claude.exe
+jan.exe
+ollama app.exe
+ollama.exe
