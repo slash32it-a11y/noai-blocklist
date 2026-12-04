@@ -244,7 +244,7 @@ vendors:
 
   - vendor: Runway
     type: video
-    domains: [runwayml.com, app.runwayml.com]
+    domains: [runwayml.com, app.runwayml.com, runway.com]
     source: vendor-site
     added: 2026-12-02
 
@@ -1207,6 +1207,495 @@ vendors:
     domains: [anythingllm.com]
     source: vendor-site
     added: 2026-12-03
+
+  # Sweep 2026-12-04: most-visited AI sites (a16z Top 100, 7th ed.) and category round-ups, missing until now
+  - vendor: Dola (formerly Cici, ByteDance)
+    type: chat
+    domains: [dola.com, cici.com, ciciai.com]
+    android: [com.larus.wolf]
+    verified_ids: false
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Adot (A.)
+    type: chat
+    domains: [adot.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: LMArena
+    type: chat
+    domains: [lmarena.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: GigaChat
+    type: chat
+    domains: [giga.chat]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: OpenEvidence
+    type: chat
+    domains: [openevidence.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Tongyi (Alibaba)
+    type: chat
+    domains: [tongyi.aliyun.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Metaso
+    type: search
+    domains: [metaso.cn]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Tiangong
+    type: chat
+    domains: [tiangong.cn]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Chatbot App
+    type: chat
+    domains: [chatbot.app]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: TalkAI
+    type: chat
+    domains: [talkai.info]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: MaxAI
+    type: chat
+    domains: [maxai.me]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: HARPA AI
+    type: chat
+    domains: [harpa.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: NotebookLM (new domain)
+    type: chat
+    domains: [notebook.google]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Google Antigravity
+    type: coding
+    domains: [antigravity.google]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Same
+    type: coding
+    domains: [same.dev]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Rork
+    type: coding
+    domains: [rork.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Beautiful.ai
+    type: writing
+    domains: [beautiful.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Tome
+    type: writing
+    domains: [tome.app]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Decktopus
+    type: writing
+    domains: [decktopus.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: MagicSlides
+    type: writing
+    domains: [magicslides.app]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Presentations.AI
+    type: writing
+    domains: [presentations.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Plus AI
+    type: writing
+    domains: [plusdocs.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: SlidesAI
+    type: writing
+    domains: [slidesai.io]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: ZeroGPT
+    type: writing
+    domains: [zerogpt.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Jenni AI
+    type: writing
+    domains: [jenni.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Paperpal
+    type: writing
+    domains: [paperpal.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: MyEssayWriter.ai
+    type: writing
+    domains: [myessaywriter.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Humata
+    type: writing
+    domains: [humata.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: AskYourPDF
+    type: writing
+    domains: [askyourpdf.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: PDF.ai
+    type: writing
+    domains: [pdf.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: scite
+    type: search
+    domains: [scite.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: StealthWriter
+    type: humanizer
+    domains: [stealthwriter.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: HumanizeAI.pro
+    type: humanizer
+    domains: [humanizeai.pro]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: AIHumanize
+    type: humanizer
+    domains: [aihumanize.io]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Conch
+    type: humanizer
+    domains: [conch.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Twixify
+    type: humanizer
+    domains: [twixify.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: NaturalWrite
+    type: humanizer
+    domains: [naturalwrite.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Gauth (new domain)
+    type: homework
+    domains: [gauth.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Answer.AI
+    type: homework
+    domains: [answer.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Solvely
+    type: homework
+    domains: [solvely.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Studdy
+    type: homework
+    domains: [studdy.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: HomeworkAI
+    type: homework
+    domains: [homeworkai.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Homeworkify
+    type: homework
+    domains: [homeworkify.net]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: StudyMonkey
+    type: homework
+    domains: [studymonkey.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: MathGPTPro
+    type: homework
+    domains: [mathgptpro.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Scholarly
+    type: homework
+    domains: [scholarly.so]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Quizgecko
+    type: homework
+    domains: [quizgecko.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: StudyFetch
+    type: homework
+    domains: [studyfetch.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: TurboLearn
+    type: homework
+    domains: [turbolearn.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: NoteGPT
+    type: homework
+    domains: [notegpt.io]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Mindgrasp
+    type: homework
+    domains: [mindgrasp.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: TurboScribe
+    type: voice
+    domains: [turboscribe.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Uberduck
+    type: voice
+    domains: [uberduck.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: FakeYou
+    type: voice
+    domains: [fakeyou.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Voice.ai
+    type: voice
+    domains: [voice.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Kits AI
+    type: voice
+    domains: [kits.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Soundraw
+    type: music
+    domains: [soundraw.io]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Sonauto
+    type: music
+    domains: [sonauto.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Civitai (SFW site)
+    type: image
+    domains: [civitai.green]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: StarryAI
+    type: image
+    domains: [starryai.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: OpenArt
+    type: image
+    domains: [openart.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: PixAI
+    type: image
+    domains: [pixai.art]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Mage
+    type: image
+    domains: [mage.space]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Clipdrop
+    type: image
+    domains: [clipdrop.co]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: ImagineArt
+    type: image
+    domains: [imagine.art]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Magic Studio
+    type: image
+    domains: [magicstudio.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Photo AI
+    type: image
+    domains: [photoai.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Deep Dream Generator
+    type: image
+    domains: [deepdreamgenerator.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Hotpot
+    type: image
+    domains: [hotpot.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Dreamlike
+    type: image
+    domains: [dreamlike.art]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Remini
+    type: image
+    domains: [remini.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Lensa (Prisma Labs)
+    type: image
+    domains: [prisma-ai.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Photoroom
+    type: image
+    domains: [photoroom.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Pixelcut
+    type: image
+    domains: [pixelcut.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Cutout.Pro
+    type: image
+    domains: [cutout.pro]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: remove.bg
+    type: image
+    domains: [remove.bg]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Akool
+    type: video
+    domains: [akool.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Vidnoz
+    type: video
+    domains: [vidnoz.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Tavus
+    type: video
+    domains: [tavus.io]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: DeepBrain AI
+    type: video
+    domains: [deepbrain.io, aistudios.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Magic Hour
+    type: video
+    domains: [magichour.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Revid
+    type: video
+    domains: [revid.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: HeyVid
+    type: video
+    domains: [heyvid.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Reface
+    type: video
+    domains: [reface.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Deepswap
+    type: video
+    domains: [deepswap.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: FaceSwapper
+    type: video
+    domains: [faceswapper.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Remaker
+    type: video
+    domains: [remaker.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Vmake
+    type: video
+    domains: [vmake.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Seedance
+    type: video
+    domains: [seedance.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: OurDream
+    type: companion
+    domains: [ourdream.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Emochi
+    type: companion
+    domains: [emochi.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Chub
+    type: companion
+    domains: [chub.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Dopple
+    type: companion
+    domains: [dopple.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Muah AI
+    type: companion
+    domains: [muah.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Promptchan
+    type: companion
+    domains: [promptchan.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: SoulGen
+    type: companion
+    domains: [soulgen.net]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: DreamGF
+    type: companion
+    domains: [dreamgf.ai]
+    source: vendor-site
+    added: 2026-12-04
 
 path_rules:
   - host: bing.com
