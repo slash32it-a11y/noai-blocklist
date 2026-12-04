@@ -793,6 +793,106 @@ vendors:
     domains: [opus.pro]
     source: vendor-site
     added: 2026-12-03
+  - vendor: Pollo AI
+    type: video
+    domains: [pollo.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: PixVerse
+    type: video
+    domains: [pixverse.ai, app.pixverse.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Viggle
+    type: video
+    domains: [viggle.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Kaiber
+    type: video
+    domains: [kaiber.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Genmo
+    type: video
+    domains: [genmo.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Haiper
+    type: video
+    domains: [haiper.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: LTX Studio
+    type: video
+    domains: [ltx.studio]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: DomoAI
+    type: video
+    domains: [domoai.app]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Morph Studio
+    type: video
+    domains: [morphstudio.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Moonvalley
+    type: video
+    domains: [moonvalley.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Wan (Alibaba)
+    type: video
+    domains: [wan.video]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Dreamina (CapCut AI)
+    type: video
+    domains: [dreamina.capcut.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Jimeng (ByteDance)
+    type: video
+    domains: [jimeng.jianying.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: DeeVid AI
+    type: video
+    domains: [deevid.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Colossyan
+    type: video
+    domains: [colossyan.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Elai
+    type: video
+    domains: [elai.io]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Fliki
+    type: video
+    domains: [fliki.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Vheer
+    type: image
+    domains: [vheer.com]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: SeaArt
+    type: image
+    domains: [seaart.ai]
+    source: vendor-site
+    added: 2026-12-04
+  - vendor: Tensor.Art
+    type: image
+    domains: [tensor.art]
+    source: vendor-site
+    added: 2026-12-04
 
   # Voice and music
   - vendor: Murf
