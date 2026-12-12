@@ -73,3 +73,16 @@ def test_profiles_exclude_types(payload):
     sel = [e for e in payload["entries"] if e["tier"] in edu["tiers"] and e["type"] not in edu["exclude_types"]]
     assert all(e["type"] != "writing" for e in sel)
     assert any(e["domain"] == "chatgpt.com" for e in sel)
+
+
+def test_path_rules_checked():
+    assert b.path_rule_problem("Microsoft Copilot", "bing.com", "/chat") is None
+    assert b.path_rule_problem("Duck.ai", "duckduckgo.com", "/?q=*&ia=chat") is None
+    assert b.path_rule_problem("X", "bing.com", "/") is not None            # whole site
+    assert b.path_rule_problem("X", "bing.com", "/*x") is not None          # whole site
+    assert b.path_rule_problem("X", "bing.com", "/caf\u00e9") is not None   # not ASCII (would break Safari)
+    assert b.path_rule_problem("X", "bing.com", "/a b") is not None
+    assert b.path_rule_problem("X", "bing.com", "/a#b") is not None
+    assert b.path_rule_problem("X", "Bing.com", "/chat") is not None
+    with pytest.raises(b.BuildError):
+        b.check_path_rules([{"host": "bing.com", "paths": ["/ok", "/"], "vendor": "X"}])

@@ -29,8 +29,49 @@ def load_tiers(data_dir: Path) -> tuple[list[Entry], list[AppIds], dict]:
     approved = load_yaml(data_dir / "approved.yaml")
     e1, a1 = vendors_to_entries(core.get("vendors", []), "core")
     e2, a2 = vendors_to_entries(approved.get("vendors", []), "approved")
-    extras = {"path_rules": core.get("path_rules", []), "os_policies": core.get("os_policies", {})}
+    extras = {"path_rules": check_path_rules(core.get("path_rules", [])), "os_policies": core.get("os_policies", {})}
     return e1 + e2, a1 + a2, extras
+
+
+# Page rules (AI inside ordinary sites). The apps (Android Guard.kt, Windows BrowserListRules.cs, Apple FenceRules.swift,
+# Dart blocklist.dart, the browser extension's rules.js) check every rule again and drop a bad one. The same check here
+# stops a bad rule from being published at all: a pattern with a character outside printable ASCII would make Safari
+# reject the whole iPhone content blocker, and a pattern of "/" or "/*" would block a whole site.
+import re as _re
+_VENDOR = _re.compile(r"^[A-Za-z0-9 .'&()+-]{1,60}$")
+_HOST = _re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+_PATTERN = _re.compile(r'^/[!-"$-~]+$')        # printable ASCII after the slash, no "#", no spaces
+MAX_PATH_RULES = 300
+
+
+def path_rule_problem(vendor, host, pattern) -> str | None:
+    if not isinstance(vendor, str) or not _VENDOR.match(vendor):
+        return f"vendor {vendor!r}: letters, digits, spaces and . ' & ( ) + - only, at most 60"
+    if not isinstance(host, str) or host != host.lower() or len(host) > 253 or not _HOST.match(host):
+        return f"host {host!r}: a lower-case host name"
+    if not isinstance(pattern, str) or not (2 <= len(pattern) <= 200) or not _PATTERN.match(pattern) or pattern[1] == "*":
+        return f"pattern {pattern!r} on {host}: starts with '/', 2-200 printable ASCII characters, no spaces or '#', not '/*' (that is the whole site)"
+    return None
+
+
+def check_path_rules(rules) -> list:
+    if not isinstance(rules, list):
+        raise BuildError("path_rules must be a list")
+    problems, count = [], 0
+    for r in rules:
+        if not isinstance(r, dict) or not isinstance(r.get("paths"), list):
+            problems.append(f"bad path rule {r!r}: needs host, paths (a list) and vendor")
+            continue
+        for p in r["paths"]:
+            count += 1
+            why = path_rule_problem(r.get("vendor"), r.get("host"), p)
+            if why:
+                problems.append(why)
+    if count > MAX_PATH_RULES:
+        problems.append(f"{count} page rules: the apps read at most {MAX_PATH_RULES}")
+    if problems:
+        raise BuildError("path_rules: " + "; ".join(problems))
+    return rules
 
 
 def load_protected(data_dir: Path) -> set[str]:
