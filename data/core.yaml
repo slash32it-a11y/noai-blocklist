@@ -342,6 +342,13 @@ vendors:
     added: 2026-12-02
     note: duckduckgo.com itself stays open; its /aichat path is blocked by SNI path rule.
 
+  - vendor: Khanmigo
+    type: embedded
+    domains: [khanmigo.ai, www.khanmigo.ai]
+    source: vendor-site
+    added: 2026-12-12
+    note: Khan Academy's AI tutor. khanacademy.org stays open (protected); its Khanmigo pages are path rules below. The chat inside lessons can only be hidden by the browser extension; parents can also turn Khanmigo off in Khan Academy.
+
   - vendor: Brave Leo
     type: embedded
     domains: [ai-chat.bsg.brave.com]
@@ -1718,6 +1725,15 @@ path_rules:
     paths: ["/search?udm=50", "/search?*udm=50*"]
     vendor: Google AI Mode
     note: AI Overviews need the OS/browser policy layer; no path distinguishes them.
+  - host: www.khanacademy.org
+    paths: ["/khanmigo", "/writing-coach"]
+    vendor: Khanmigo
+  - host: khanacademy.org
+    paths: ["/khanmigo", "/writing-coach"]
+    vendor: Khanmigo
+  - host: districts.khanacademy.org
+    paths: ["/khanmigo"]
+    vendor: Khanmigo
 
 # OS policies: built-in assistants with no network host to block. Applied by the native module.
 os_policies:
