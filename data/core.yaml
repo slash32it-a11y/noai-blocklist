@@ -1200,11 +1200,15 @@ vendors:
   - vendor: Msty
     type: local
     domains: [msty.app]
+    windows_exe: [Msty.exe]
+    verified_ids: false
     source: vendor-site
     added: 2026-12-03
   - vendor: AnythingLLM
     type: local
     domains: [anythingllm.com]
+    windows_exe: [AnythingLLM.exe]
+    verified_ids: false
     source: vendor-site
     added: 2026-12-03
 
@@ -1734,6 +1738,19 @@ os_policies:
     - key: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis
       value: 1
       note: Disables Recall.
+    - key: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI\DisableClickToDo
+      value: 1
+      note: Click to Do on Copilot+ PCs (WindowsAI policy CSP).
+    - key: HKLM\SOFTWARE\Policies\WindowsNotepad\DisableAIFeatures
+      value: 1
+      note: Notepad Rewrite/Summarize/Write (Notepad ADMX, DisableAIFeaturesInNotepad).
+    - key: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableCocreator
+      value: 1
+    - key: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableGenerativeFill
+      value: 1
+    - key: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableImageCreator
+      value: 1
+      note: Paint AI features (WindowsAI policy CSP). Pro/Enterprise/Education honour them; Home may ignore them.
     - key: HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\Common\AI\TurnOffAIFeatures
       value: 1
       note: Office Copilot; confirm key against the current Office ADMX.
