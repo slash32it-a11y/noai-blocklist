@@ -57,6 +57,13 @@ def path_rule_problem(vendor, host, pattern) -> str | None:
 # v2026-12-13: the Windows service refuses the WHOLE list (400 bad_list, "Turn on blocking" fails) if any policy key is
 # outside the places it allows. Keep this pattern identical to InputRules.PolicyRx/EdgeAiName in AIFence.Service.
 _WIN_POLICY = _re.compile(r"^HK(?:LM|CU)\\SOFTWARE\\Policies\\Microsoft\\(?P<area>Windows\\WindowsAI|Windows\\WindowsCopilot|Office\\16\.0\\Common\\AI|Edge)\\(?P<name>[A-Za-z0-9]{1,64})$", _re.I)
+# v0.31: keep identical to InputRules.ExactOnOffKeys in AIFence.Service.
+_WIN_EXTRA = (
+    r"HKLM\SOFTWARE\Policies\WindowsNotepad\DisableAIFeatures",
+    r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableCocreator",
+    r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableGenerativeFill",
+    r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableImageCreator",
+)
 _EDGE_AI = _re.compile(r"copilot|hub|sidebar|compose|discover|genai|^ai", _re.I)
 
 
@@ -69,6 +76,14 @@ def check_os_policies(policies) -> dict:
             problems.append(f"{key}: the Windows service only accepts keys under HKLM/HKCU\\SOFTWARE\\Policies\\Microsoft\\(Windows\\WindowsAI|Windows\\WindowsCopilot|Office\\16.0\\Common\\AI|Edge)")
         elif not ((isinstance(val, int) and not isinstance(val, bool) and 0 <= val <= 100) or (isinstance(val, str) and len(val) <= 64 and val.isprintable())):
             problems.append(f"{key}: value must be a number 0-100 or a short string")
+    # v0.31: exact keys only 0.31+ services accept, in their own field (older apps never send it).
+    exact = {k.lower() for k in _WIN_EXTRA}
+    for p in (policies or {}).get("windows_extra", []) or []:
+        key, val = str(p.get("key", "")), p.get("value")
+        if key.lower() not in exact:
+            problems.append(f"{key}: windows_extra takes only the exact Notepad and Paint keys the 0.31 service allows")
+        elif not (isinstance(val, int) and not isinstance(val, bool) and val in (0, 1)):
+            problems.append(f"{key}: value must be 0 or 1")
     if problems:
         raise BuildError("os_policies.windows: " + "; ".join(problems))
     return policies

@@ -1762,6 +1762,19 @@ os_policies:
       note: Office Copilot; confirm key against the current Office ADMX.
     - key: HKLM\SOFTWARE\Policies\Microsoft\Edge\CopilotPageContext
       value: 0
+  # Read only by AI Fence 0.31 and later (the Windows service allows exactly these keys, on/off). Never move them into
+  # "windows": a 0.30.0 service refuses the whole list for one key it doesn't know.
+  windows_extra:
+    - key: HKLM\SOFTWARE\Policies\WindowsNotepad\DisableAIFeatures
+      value: 1
+      note: Notepad Rewrite/Summarize/Write (Notepad ADMX, DisableAIFeaturesInNotepad).
+    - key: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableCocreator
+      value: 1
+    - key: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableGenerativeFill
+      value: 1
+    - key: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint\DisableImageCreator
+      value: 1
+      note: Paint AI features. Pro/Enterprise/Education honour them; Home may ignore them.
   macos:
     - key: allowAssistant
       value: false
