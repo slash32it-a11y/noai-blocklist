@@ -29,7 +29,7 @@ def load_tiers(data_dir: Path) -> tuple[list[Entry], list[AppIds], dict]:
     approved = load_yaml(data_dir / "approved.yaml")
     e1, a1 = vendors_to_entries(core.get("vendors", []), "core")
     e2, a2 = vendors_to_entries(approved.get("vendors", []), "approved")
-    extras = {"path_rules": check_path_rules(core.get("path_rules", [])), "os_policies": core.get("os_policies", {})}
+    extras = {"path_rules": check_path_rules(core.get("path_rules", [])), "os_policies": check_os_policies(core.get("os_policies", {}))}
     return e1 + e2, a1 + a2, extras
 
 
@@ -52,6 +52,26 @@ def path_rule_problem(vendor, host, pattern) -> str | None:
     if not isinstance(pattern, str) or not (2 <= len(pattern) <= 200) or not _PATTERN.match(pattern) or pattern[1] == "*":
         return f"pattern {pattern!r} on {host}: starts with '/', 2-200 printable ASCII characters, no spaces or '#', not '/*' (that is the whole site)"
     return None
+
+
+# v2026-12-13: the Windows service refuses the WHOLE list (400 bad_list, "Turn on blocking" fails) if any policy key is
+# outside the places it allows. Keep this pattern identical to InputRules.PolicyRx/EdgeAiName in AIFence.Service.
+_WIN_POLICY = _re.compile(r"^HK(?:LM|CU)\\SOFTWARE\\Policies\\Microsoft\\(?P<area>Windows\\WindowsAI|Windows\\WindowsCopilot|Office\\16\.0\\Common\\AI|Edge)\\(?P<name>[A-Za-z0-9]{1,64})$", _re.I)
+_EDGE_AI = _re.compile(r"copilot|hub|sidebar|compose|discover|genai|^ai", _re.I)
+
+
+def check_os_policies(policies) -> dict:
+    problems = []
+    for p in (policies or {}).get("windows", []) or []:
+        key, val = str(p.get("key", "")), p.get("value")
+        m = _WIN_POLICY.match(key)
+        if not m or (m.group("area").lower() == "edge" and not _EDGE_AI.search(m.group("name"))):
+            problems.append(f"{key}: the Windows service only accepts keys under HKLM/HKCU\\SOFTWARE\\Policies\\Microsoft\\(Windows\\WindowsAI|Windows\\WindowsCopilot|Office\\16.0\\Common\\AI|Edge)")
+        elif not ((isinstance(val, int) and not isinstance(val, bool) and 0 <= val <= 100) or (isinstance(val, str) and len(val) <= 64 and val.isprintable())):
+            problems.append(f"{key}: value must be a number 0-100 or a short string")
+    if problems:
+        raise BuildError("os_policies.windows: " + "; ".join(problems))
+    return policies
 
 
 def check_path_rules(rules) -> list:
