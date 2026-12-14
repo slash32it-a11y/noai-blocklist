@@ -1,0 +1,4 @@
+Google.Gemini_qnqfwqz9ss9g0
+Microsoft.Copilot_8wekyb3d8bbwe
+OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0
+PerplexityAI.Perplexity_1t6tex2qbnjt4
