@@ -34,6 +34,13 @@ protected:
   - instagram.com
   - aliyuncs.com
   - brave.com
+  # Shopping and sign-in around Alexa+ (only alexa.amazon.com and alexa.com are blocked)
+  - amazon.com
+  - www.amazon.com
+  - amazon.ca
+  - www.amazon.ca
+  # Firebase console (only studio.firebase.google.com is blocked)
+  - firebase.google.com
 
   # Education
   - classroom.google.com

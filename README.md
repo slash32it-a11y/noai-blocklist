@@ -46,7 +46,13 @@ python -m pytest -q
 - **community**: pulled from public AI block lists. Tagged; only the `strict` profile applies them.
 - **candidate**: discovered but not yet reviewed. Never shipped.
 
-Profiles (`standard`, `strict`, `education`) select tiers and can exclude types (education skips `writing` so Grammarly-type tools stay available).
+Profiles (`standard`, `strict`, `education`) select tiers and can exclude types:
+
+| Profile | Tiers | Leaves open (excluded types) |
+| --- | --- | --- |
+| standard | core, approved | `answer-site` (Chegg, Course Hero, Studocu), `cloud-browser` (now.gg, Browserling) |
+| education | core, approved | `grammar` only (Grammarly); essay writers, paraphrasers (QuillBot) and chatbots are blocked |
+| strict | core, approved, community | nothing |
 
 ## Keeping it legit
 

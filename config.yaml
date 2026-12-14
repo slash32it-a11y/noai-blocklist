@@ -14,15 +14,19 @@ sources:
 
 # Profiles decide which tiers and types a device applies.
 profiles:
+  # standard: every core/approved AI tool, Grammarly and QuillBot included. Leaves off answer/document libraries
+  # (Chegg, Course Hero, Studocu) and cloud browsers/phones (now.gg, Browserling), which are mostly non-AI sites.
   standard:
     tiers: [core, approved]
-    exclude_types: []
+    exclude_types: [answer-site, cloud-browser]
   strict:
     tiers: [core, approved, community]
     exclude_types: []
+  # education: everything standard blocks, plus answer sites and cloud browsers. Only genuine grammar checkers
+  # (type grammar, e.g. Grammarly) stay open; essay generators, paraphrasers and chatbots are blocked (QA SB-10).
   education:
     tiers: [core, approved]
-    exclude_types: [writing]   # schools often allow Grammarly-type tools
+    exclude_types: [grammar]
 
 # Discovery: subdomain prefixes tried against each core domain when --resolve is on.
 discovery_prefixes: [api, app, chat, www, cdn, auth, assets, static, beta, labs]

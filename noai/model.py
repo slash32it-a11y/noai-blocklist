@@ -10,6 +10,10 @@ TYPES = {
     "chat", "api", "image", "video", "voice", "music", "coding", "companion",
     "search", "writing", "meeting", "local", "platform", "embedded",
     "generated-content", "homework", "humanizer",
+    # v0.2.0 (QA SB-09/10/11): grammar = grammar checkers only (the education profile allows them);
+    # answer-site = answer/document libraries with AI added; proxy = web proxies;
+    # cloud-browser = cloud browsers and cloud phones that run apps on a remote machine.
+    "grammar", "answer-site", "proxy", "cloud-browser",
 }
 TIERS = ("core", "approved", "community", "candidate")
 

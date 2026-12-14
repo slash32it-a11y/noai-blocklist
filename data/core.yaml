@@ -3,7 +3,13 @@
 # marked verified: false and must be confirmed on a real device before they leave review.
 #
 # types: chat | api | image | video | voice | music | coding | companion | search |
-#        writing | meeting | local | platform | embedded
+#        writing | meeting | local | platform | embedded | generated-content | homework | humanizer |
+#        grammar | answer-site | proxy | cloud-browser
+#
+# What each profile blocks (config.yaml):
+#   standard   every type except answer-site and cloud-browser
+#   education  every type except grammar (only genuine grammar checkers such as Grammarly stay open)
+#   strict     every type, plus the community tier
 #
 # Rule: never list a shared parent domain (google.com, microsoft.com, cloudflare.com).
 # List the exact AI host. See data/protected.yaml for the enforced never-block list.
@@ -22,7 +28,7 @@ vendors:
 
   - vendor: Anthropic
     type: chat
-    domains: [claude.ai, claude.com, anthropic.com, api.anthropic.com, console.anthropic.com]
+    domains: [claude.ai, claude.com, anthropic.com, api.anthropic.com, console.anthropic.com, claudeusercontent.com]
     android: [com.anthropic.claude]
     ios: [com.anthropic.claude]
     windows_exe: [Claude.exe, claude.exe]
@@ -32,7 +38,7 @@ vendors:
 
   - vendor: Google Gemini
     type: chat
-    domains: [gemini.google.com, bard.google.com, aistudio.google.com, generativelanguage.googleapis.com, notebooklm.google.com, labs.google, deepmind.google, gemini.google]
+    domains: [gemini.google.com, bard.google.com, aistudio.google.com, generativelanguage.googleapis.com, notebooklm.google.com, notebooklm.google, labs.google, deepmind.google, gemini.google]
     android: [com.google.android.apps.bard]
     ios: [com.google.Gemini]
     verified_ids: false
@@ -148,10 +154,10 @@ vendors:
 
   - vendor: Hugging Face
     type: platform
-    domains: [huggingface.co, hf.co, api-inference.huggingface.co]
+    domains: [huggingface.co, hf.co, api-inference.huggingface.co, hf.space]
     source: vendor-site
     added: 2026-12-02
-    note: Hosts HuggingChat and model downloads. Type platform so education plans can allow it.
+    note: Hosts HuggingChat and model downloads. hf.space (added 2026-12-14, QA SB-08) serves every Space's app, thousands of chat and image demos.
 
   - vendor: OpenRouter
     type: api
@@ -198,18 +204,19 @@ vendors:
   - vendor: QuillBot
     type: writing
     domains: [quillbot.com]
+    note: Paraphraser first, grammar second; blocked in every profile (owner decision 2026-12-14, QA SB-10).
     source: vendor-site
     added: 2026-12-02
 
   - vendor: Grammarly
-    type: writing
+    type: grammar
     domains: [grammarly.com, app.grammarly.com, api.grammarly.com]
     android: [com.grammarly.android.keyboard]
     ios: [com.grammarly.keyboard]
     verified_ids: false
     source: vendor-site
     added: 2026-12-02
-    note: Schools may allow this; tagged writing so plans can exempt the type.
+    note: Grammar checker. Type grammar, the only type the education profile leaves open; blocked in standard and strict.
 
   - vendor: Midjourney
     type: image
@@ -319,7 +326,7 @@ vendors:
 
   - vendor: Kimi (Moonshot)
     type: chat
-    domains: [kimi.com, kimi.moonshot.cn, moonshot.cn]
+    domains: [kimi.com, kimi.moonshot.cn, moonshot.cn, moonshot.ai]
     source: vendor-site
     added: 2026-12-02
 
@@ -566,12 +573,18 @@ vendors:
     source: vendor-site
     added: 2026-12-03
 
-  # Writing generators (type writing: allowed by the education profile, blocked elsewhere)
+  # Writing generators (type writing: blocked in every profile since 2026-12-14; only type grammar is open in education)
   - vendor: Writesonic
     type: writing
-    domains: [writesonic.com, chatsonic.com]
+    domains: [writesonic.com]
     source: vendor-site
     added: 2026-12-03
+  - vendor: Chatsonic (Writesonic)
+    type: chat
+    domains: [chatsonic.com]
+    source: vendor-site
+    added: 2026-12-03
+    note: A general chatbot; moved out of writing on 2026-12-14 (QA SB-10).
   - vendor: Rytr
     type: writing
     domains: [rytr.me]
@@ -1100,7 +1113,7 @@ vendors:
     added: 2026-12-03
   - vendor: Liner
     type: search
-    domains: [getliner.com]
+    domains: [getliner.com, liner.com]
     source: vendor-site
     added: 2026-12-03
 
@@ -1708,6 +1721,236 @@ vendors:
     source: vendor-site
     added: 2026-12-04
 
+  # ---------------------------------------------------------------- added 2026-12-14: QA SB-08, SB-09, SB-11
+  # Mainstream AI chats missing from the list (SB-08). Source = the page that shows the host is an AI tool today.
+  - vendor: Meta Muse
+    type: chat
+    domains: [muse.ai]
+    source: https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/
+    added: 2026-12-14
+    note: Meta's personal AI agent (Sept 2026). App IDs not yet confirmed; add them once checked on a device.
+  - vendor: Abacus.AI ChatLLM
+    type: chat
+    domains: [abacus.ai, chatllm.abacus.ai]
+    source: https://chatllm.abacus.ai/
+    added: 2026-12-14
+  - vendor: Chatbot App
+    type: chat
+    domains: [chatbotapp.ai]
+    source: https://slashdot.org/software/p/Chatbot-App/
+    added: 2026-12-14
+  - vendor: ChatOn (AIBY)
+    type: chat
+    domains: [chaton.ai]
+    source: https://www.similarweb.com/top-websites/ai-chatbots-and-tools
+    added: 2026-12-14
+    note: Similarweb AI Chatbots and Tools #47 (Nov 2026); ChatOn AI chatbot app, App Store id1661308505.
+  - vendor: Alexa+
+    type: chat
+    domains: [alexa.com, alexa.amazon.com]
+    source: https://www.aboutamazon.com/news/devices/alexa-plus-web-ai-assistant
+    added: 2026-12-14
+    note: Alexa+ on the web. Only these two hosts; amazon.com and its sign-in stay open (protected). Blocking alexa.amazon.com also stops Alexa device settings on the web on this device.
+  - vendor: Paperguide
+    type: writing
+    domains: [paperguide.ai]
+    source: https://paperguide.ai/ai-research-assistant/
+    added: 2026-12-14
+    note: AI research and academic writing assistant.
+  - vendor: ChatFAI
+    type: companion
+    domains: [chatfai.com]
+    source: https://similarlabs.com/p/chatfai
+    added: 2026-12-14
+  - vendor: T3 Chat
+    type: chat
+    domains: [t3.chat]
+    source: https://alternativeto.net/software/t3-chat/about
+    added: 2026-12-14
+  - vendor: Perchance
+    type: image
+    domains: [perchance.org]
+    source: https://www.geeksforgeeks.org/how-to-use-perchance-ai/
+    added: 2026-12-14
+    note: AI image generator and AI character chat generators. Also hosts non-AI random generators; the whole site is blocked.
+  - vendor: Gradio share links
+    type: platform
+    domains: [gradio.live]
+    source: https://www.mintlify.com/gradio-app/gradio/features/sharing
+    added: 2026-12-14
+    note: Temporary public links to Gradio AI demos (72 hours each).
+  - vendor: AI Hay
+    type: chat
+    domains: [ai-hay.vn]
+    source: https://www.similarweb.com/top-websites/ai-chatbots-and-tools
+    added: 2026-12-14
+    note: Vietnamese AI chat; Similarweb AI Chatbots and Tools #37 (Nov 2026).
+  - vendor: Reve
+    type: image
+    domains: [reve.com]
+    source: https://ai.g2.com/marketplace/tools/reve-image-reve
+    added: 2026-12-14
+  - vendor: Lovart
+    type: image
+    domains: [lovart.ai]
+    source: https://www.lovart.ai/es/features/ai-design-agent
+    added: 2026-12-14
+  - vendor: Sesame
+    type: voice
+    domains: [sesame.com]
+    source: https://sesame.com/research
+    added: 2026-12-14
+    note: Voice companions Maya and Miles.
+  - vendor: Hume AI
+    type: voice
+    domains: [hume.ai]
+    source: https://hume.ai/evi
+    added: 2026-12-14
+    note: Empathic Voice Interface; talk-to-it demo on the site.
+
+  # Big vendors' AI tools on their own domains (SB-09)
+  - vendor: Google Jules
+    type: coding
+    domains: [jules.google]
+    source: https://blog.google/technology/google-labs/jules-now-available/
+    added: 2026-12-14
+  - vendor: Google Stitch
+    type: coding
+    domains: [stitch.withgoogle.com]
+    source: https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/
+    added: 2026-12-14
+    note: AI UI design that outputs code. withgoogle.com itself is shared by many Google sites; only this host is listed.
+  - vendor: Google Opal
+    type: coding
+    domains: [opal.withgoogle.com]
+    source: https://developers.googleblog.com/en/introducing-opal/
+    added: 2026-12-14
+    note: AI mini-app builder. Only this host of withgoogle.com.
+  - vendor: Firebase Studio
+    type: coding
+    domains: [studio.firebase.google.com, firebase.studio]
+    source: https://en.wikipedia.org/wiki/Firebase_Studio
+    added: 2026-12-14
+    note: Gemini app builder, shutting down 2027-03-22. firebase.google.com (the Firebase console) stays open.
+  - vendor: Kiro (AWS)
+    type: coding
+    domains: [kiro.dev]
+    source: https://kiro.dev/about/
+    added: 2026-12-14
+  - vendor: TRAE (ByteDance)
+    type: coding
+    domains: [trae.ai]
+    source: https://slashdot.org/software/p/Trae/
+    added: 2026-12-14
+  - vendor: Qoder (Alibaba)
+    type: coding
+    domains: [qoder.com]
+    source: https://www.alibabacloud.com/blog/introducing-qoder-agentic-coding-platform-for-real-software_603349
+    added: 2026-12-14
+
+  # Homework solvers and AI tutors (type homework: blocked in every profile)
+  - vendor: Brainly
+    type: homework
+    domains: [brainly.com]
+    source: https://fast.io/resources/brainly-ai-review-2026/
+    added: 2026-12-14
+    note: Sells itself as an AI homework helper (AI Tutor, scan to solve, AI answers when no community answer exists). Regional sites (brainly.in, brainly.co.id, ...) not yet listed.
+  - vendor: Mathway
+    type: homework
+    domains: [mathway.com]
+    source: https://blaze.today/blog/mathway-alternatives/
+    added: 2026-12-14
+    note: AI math solver, instant answers.
+  - vendor: Symbolab
+    type: homework
+    domains: [symbolab.com]
+    source: https://blaze.today/blog/symbolab-ai-math-solver-alternatives/
+    added: 2026-12-14
+    note: AI math solver.
+  - vendor: MagicSchool
+    type: homework
+    domains: [magicschool.ai]
+    source: https://www.techlearning.com/technology/ai/product-spotlight-magicstudent-by-magicschool-helps-students-build-ai-literacy-practice-responsible-use-and-grow-confidence
+    added: 2026-12-14
+    note: AI tools for students (MagicStudent rooms) and teachers. A school that uses it must allow it on student devices.
+  - vendor: SchoolAI
+    type: homework
+    domains: [schoolai.com]
+    source: https://www.uen.org/software/schoolAI.shtml
+    added: 2026-12-14
+    note: AI learning Spaces and tutors for students. A school that uses it must allow it on student devices.
+
+  # Answer and document libraries with AI added (type answer-site: education and strict only; standard leaves them open
+  # because most of each site is a library of human-written answers and class notes, not an AI tool)
+  - vendor: Chegg
+    type: answer-site
+    domains: [chegg.com]
+    source: https://www.businesswire.com/news/home/20250407480473/en/Chegg-Introduces-Solution-Scout-AI-Powered-Tool-to-Help-Students-Learn-More-Efficiently-and-Confidently/
+    added: 2026-12-14
+  - vendor: Course Hero
+    type: answer-site
+    domains: [coursehero.com]
+    source: https://coursehero.com/ai-homework-help
+    added: 2026-12-14
+  - vendor: Studocu
+    type: answer-site
+    domains: [studocu.com]
+    source: https://venturebeat.com/business/studocu-launches-free-ai-tutor-in-every-pocket-to-give-students-247-access-to-course-specific-learning
+    added: 2026-12-14
+    note: Ace AI tutor (Dec 2026).
+
+  # Bypass: the server fetches the AI site for the child (SB-11)
+  # Web proxies (type proxy: every profile; they have no use on a child's device except getting round filters)
+  - vendor: CroxyProxy
+    type: proxy
+    domains: [croxyproxy.com]
+    source: https://sourceforge.net/software/product/CroxyProxy/
+    added: 2026-12-14
+  - vendor: ProxySite
+    type: proxy
+    domains: [proxysite.com]
+    source: https://www.experte.com/proxy-server/web-proxy
+    added: 2026-12-14
+  - vendor: KProxy
+    type: proxy
+    domains: [kproxy.com]
+    source: https://www.experte.com/proxy-server/web-proxy
+    added: 2026-12-14
+  - vendor: 4everproxy
+    type: proxy
+    domains: [4everproxy.com]
+    source: https://www.experte.com/proxy-server/web-proxy
+    added: 2026-12-14
+  - vendor: Proxyium
+    type: proxy
+    domains: [proxyium.com]
+    source: https://vpncentral.com/proxyium-free-web-proxy/
+    added: 2026-12-14
+  # Cloud browsers and cloud phones (type cloud-browser: education and strict; standard leaves them open because
+  # now.gg is mostly games and Browserling is a testing tool)
+  - vendor: Browserling
+    type: cloud-browser
+    domains: [browserling.com]
+    source: https://www.browserling.com/online-browser
+    added: 2026-12-14
+  - vendor: Browser.lol
+    type: cloud-browser
+    domains: [browser.lol]
+    source: https://alternativeto.net/software/browser-lol/about
+    added: 2026-12-14
+  - vendor: now.gg
+    type: cloud-browser
+    domains: [now.gg]
+    source: https://androidauthority.com/what-is-now-gg-3449633
+    added: 2026-12-14
+    note: Cloud Android in a browser tab; its virtual phone can install any APK.
+  - vendor: Redfinger
+    type: cloud-browser
+    domains: [cloudemulator.net]
+    source: https://gologin.com/blog/redfinger-android-cloud-review/
+    added: 2026-12-14
+    note: Cloud Android phone, usable in a browser.
+
 path_rules:
   - host: bing.com
     paths: ["/chat", "/images/create", "/copilot"]
@@ -1721,10 +1964,46 @@ path_rules:
   - host: x.com
     paths: ["/i/grok", "/i/api/2/grok"]
     vendor: xAI Grok
+  # 2026-12-14 (QA SB-13): the rules the Windows and Mac apps have built in, published here so Android and the
+  # browser extension (which lack some of them) get the same set.
+  - host: twitter.com
+    paths: ["/i/grok"]
+    vendor: xAI Grok
+  - host: bing.com
+    paths: ["/copilotsearch", "/search?*showconv=1*"]
+    vendor: Microsoft Copilot
+  - host: duckduckgo.com
+    paths: ["/duckchat", "/?*ia=chat*"]
+    vendor: Duck.ai
+  - host: search.brave.com
+    paths: ["/ask", "/search?*summary=1*"]
+    vendor: Brave Leo
+  - host: ecosia.org
+    paths: ["/ai-chat", "/ai-search"]
+    vendor: Ecosia AI
+  - host: kagi.com
+    paths: ["/assistant", "/fastgpt"]
+    vendor: Kagi Assistant
+  - host: m365.cloud.microsoft
+    paths: ["/chat"]
+    vendor: Microsoft 365 Copilot
+  - host: office.com
+    paths: ["/chat"]
+    vendor: Microsoft 365 Copilot
+  - host: microsoft365.com
+    paths: ["/chat"]
+    vendor: Microsoft 365 Copilot
+  - host: reddit.com
+    paths: ["/answers"]
+    vendor: Reddit Answers
   - host: www.google.com
-    paths: ["/search?udm=50", "/search?*udm=50*"]
+    paths: ["/search?udm=50", "/search?*udm=50*", "/aimode", "/ai"]
     vendor: Google AI Mode
-    note: AI Overviews need the OS/browser policy layer; no path distinguishes them.
+    note: AI Overviews need the OS/browser policy layer; no path distinguishes them. "/ai" (google.com/ai opens AI Mode since Sept 2025, 9to5google.com/2025/09/05/google-ai-mode-new-link/) is a prefix, so it also covers /aimode and any other /ai... page.
+  - host: www.google.ca
+    paths: ["/search?udm=50", "/search?*udm=50*", "/aimode", "/ai"]
+    vendor: Google AI Mode
+    note: Same as www.google.com for Canadian users. Whether google.ca/ai serves AI Mode is unconfirmed; the rule is harmless if it does not.
   - host: www.khanacademy.org
     paths: ["/khanmigo", "/writing-coach"]
     vendor: Khanmigo

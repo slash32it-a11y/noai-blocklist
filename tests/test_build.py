@@ -68,11 +68,46 @@ def test_signature_roundtrip(tmp_path, payload):
     assert not sign.verify(signed, tmp_path / "noai_signing.pub")
 
 
+def _profile(payload, name):
+    p = payload["profiles"][name]
+    return {e["domain"] for e in payload["entries"] if e["tier"] in p["tiers"] and e["type"] not in p["exclude_types"]}
+
+
 def test_profiles_exclude_types(payload):
     edu = payload["profiles"]["education"]
     sel = [e for e in payload["entries"] if e["tier"] in edu["tiers"] and e["type"] not in edu["exclude_types"]]
-    assert all(e["type"] != "writing" for e in sel)
+    assert all(e["type"] != "grammar" for e in sel)
     assert any(e["domain"] == "chatgpt.com" for e in sel)
+
+
+def test_education_blocks_essay_writers_and_chatbots(payload):
+    """QA SB-10: only genuine grammar checkers stay open in education; Grammarly and QuillBot are blocked in standard."""
+    edu, std, strict = _profile(payload, "education"), _profile(payload, "standard"), _profile(payload, "strict")
+    for d in ("chatsonic.com", "myessaywriter.ai", "jasper.ai", "quillbot.com", "writesonic.com"):
+        assert d in edu, d
+    assert "grammarly.com" not in edu
+    assert {"grammarly.com", "quillbot.com"} <= std and {"grammarly.com", "quillbot.com"} <= strict
+
+
+def test_new_types_by_profile(payload):
+    """QA SB-09/SB-11: proxies everywhere; answer sites and cloud browsers in education and strict, not standard."""
+    edu, std, strict = _profile(payload, "education"), _profile(payload, "standard"), _profile(payload, "strict")
+    assert "croxyproxy.com" in std and "croxyproxy.com" in edu and "croxyproxy.com" in strict
+    for d in ("chegg.com", "now.gg", "browserling.com"):
+        assert d not in std and d in edu and d in strict, d
+    for d in ("brainly.com", "mathway.com", "muse.ai", "alexa.amazon.com", "hf.space"):
+        assert d in std and d in edu, d
+
+
+def test_amazon_shopping_never_blocked(payload):
+    blocked = {e["domain"] for e in payload["entries"]}
+    assert "amazon.com" not in blocked and "www.amazon.com" not in blocked
+    assert "alexa.amazon.com" in blocked
+
+
+def test_google_ai_shortcut_rule(payload):
+    rules = [(r["host"], p) for r in payload["path_rules"] for p in r["paths"]]
+    assert ("www.google.com", "/ai") in rules and ("www.google.com", "/aimode") in rules
 
 
 def test_path_rules_checked():

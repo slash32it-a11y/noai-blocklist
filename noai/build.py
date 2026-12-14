@@ -271,7 +271,7 @@ def export(payload: dict, out_dir: str = "dist", sign_it: bool = True) -> list[P
              ("standard.domains.txt", "Standard profile, plain domains: NextDNS, DNSFilter, UniFi, Cloudflare Gateway"),
              ("standard.hosts", "Standard profile, hosts format: Pi-hole, AdGuard Home, Windows hosts"),
              ("standard.adblock.txt", "Standard profile, ||domain^ format: uBlock, AdGuard, NextDNS denylist"),
-             ("education.domains.txt", "Education profile (writing aids allowed)"),
+             ("education.domains.txt", "Education profile (grammar checkers allowed)"),
              ("strict.domains.txt", "Strict profile (adds community entries)"),
              ("android_packages.txt", "Android package IDs"), ("ios_bundles.txt", "iOS bundle IDs"),
              ("windows_exes.txt", "Windows executables"), ("windows_appx.txt", "Windows Store package families"),
