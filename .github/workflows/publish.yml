@@ -1,11 +1,16 @@
 # On every push to main that touches data/ or config: build, sign with the key in
 # repository secrets, and publish dist/ to the `published` branch (served by GitHub Pages
 # or synced to S3/R2). Devices fetch blocklist.json from there.
+# Also once a day, by itself: the build pulls the community sources again, and `noai guard` publishes it only when
+# the change is small and limited to community hosts (see noai/guard.py). No change: nothing is published. Anything
+# else: the run fails (GitHub emails the owner) and a person publishes with "Run workflow" after a look.
 name: Publish list
 on:
   push:
     branches: [main]
     paths: ["data/**", "config.yaml", "noai/**"]
+  schedule:
+    - cron: "23 9 * * *"   # every day 09:23 UTC (4:23 am in Toronto)
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,7 +34,19 @@ jobs:
           chmod 600 keys/noai_signing.key
       - run: python -m noai build --out dist
       - run: python -m noai verify dist/blocklist.json
+      - name: "Daily run: publish only a small change to community hosts"
+        id: guard
+        if: github.event_name == 'schedule'
+        run: |
+          git fetch --depth 1 origin published
+          git show FETCH_HEAD:blocklist.payload.json > /tmp/published.json
+          set +e
+          python -m noai guard dist/blocklist.payload.json /tmp/published.json | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          if [ "$code" = 3 ]; then echo "publish=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit "$code"
       - name: Publish dist/ to the published branch
+        if: steps.guard.outputs.publish != 'false'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -37,7 +54,7 @@ jobs:
           publish_branch: published
           force_orphan: true
       - name: Optional sync to S3 (set AWS secrets to enable)
-        if: env.HAS_AWS == 'true'
+        if: env.HAS_AWS == 'true' && steps.guard.outputs.publish != 'false'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

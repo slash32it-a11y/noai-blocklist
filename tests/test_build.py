@@ -121,3 +121,56 @@ def test_path_rules_checked():
     assert b.path_rule_problem("X", "Bing.com", "/chat") is not None
     with pytest.raises(b.BuildError):
         b.check_path_rules([{"host": "bing.com", "paths": ["/ok", "/"], "vendor": "X"}])
+
+
+# ---- guard for the unattended daily publish ----
+from noai import guard  # noqa: E402
+
+
+def _pl(community, core=("chatgpt.com",), sources=None, **extra):
+    entries = [{"domain": d, "tier": "core", "type": "chat", "vendor": "x"} for d in core]
+    entries += [{"domain": d, "tier": "community", "type": "generated-content", "vendor": "community", "added": "x"} for d in community]
+    p = {"entries": entries, "apps": [], "path_rules": [], "os_policies": {}, "profiles": {"standard": {"tiers": ["core"]}},
+         "sources": {"src": {"ok": True, "count": len(community)}} if sources is None else sources}
+    p.update(extra)
+    return p
+
+
+def test_guard_no_change_is_skipped_even_when_dates_differ():
+    old = _pl(["a.example", "b.example"])
+    new = _pl(["a.example", "b.example"])
+    for e in new["entries"]:
+        e["added"] = "another day"
+    assert guard.check(new, old)[0] == "stop"  # core "added" is part of a reviewed entry
+    for e in new["entries"]:
+        if e["tier"] == "core":
+            e.pop("added")
+    assert guard.check(new, old) == ("skip", "no change")
+
+
+def test_guard_small_community_change_is_published():
+    verdict, why = guard.check(_pl(["a.example", "c.example"]), _pl(["a.example", "b.example"]))
+    assert verdict == "publish" and "c.example" in why and "b.example" in why
+
+
+def test_guard_stops_when_a_source_is_down():
+    new = _pl([], sources={"src": {"ok": False, "error": "timeout"}})
+    assert guard.check(new, _pl(["a.example"]))[0] == "stop"
+
+
+def test_guard_stops_on_a_large_change():
+    many = [f"h{i}.example" for i in range(guard.MAX_ADDED + 1)]
+    assert guard.check(_pl(many), _pl([]))[0] == "stop"
+    gone = [f"h{i}.example" for i in range(guard.MAX_REMOVED + 1)]
+    assert guard.check(_pl([]), _pl(gone))[0] == "stop"
+
+
+def test_guard_stops_when_reviewed_content_differs():
+    old = _pl(["a.example"])
+    assert guard.check(_pl(["a.example"], core=("chatgpt.com", "new-ai.example")), old)[0] == "stop"
+    assert guard.check(_pl(["a.example"], os_policies={"k": 1}), old)[0] == "stop"
+    assert guard.check(_pl(["a.example"], profiles={"standard": {"tiers": ["core", "community"]}}), old)[0] == "stop"
+
+
+def test_guard_stops_without_sources_when_the_published_list_has_community_hosts():
+    assert guard.check(_pl([], sources={}), _pl(["a.example"]))[0] == "stop"
