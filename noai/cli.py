@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from . import build as b, review, sign
+from . import build as b, guard, review, sign
 
 
 def main(argv=None):
@@ -23,6 +23,10 @@ def main(argv=None):
 
     v = sub.add_parser("verify", help="verify a signed blocklist.json")
     v.add_argument("path")
+
+    g = sub.add_parser("guard", help="daily publish: is this build safe to publish without a person looking?")
+    g.add_argument("new", help="the build's blocklist.payload.json")
+    g.add_argument("old", help="the published blocklist.payload.json")
 
     r = sub.add_parser("review", help="manage the candidate queue")
     rs = r.add_subparsers(dest="rcmd", required=True)
@@ -53,6 +57,11 @@ def main(argv=None):
         ok = sign.verify(json.load(open(a.path)))
         print("signature OK" if ok else "SIGNATURE INVALID")
         sys.exit(0 if ok else 1)
+    elif a.cmd == "guard":
+        verdict, why = guard.check(json.load(open(a.new)), json.load(open(a.old)))
+        print(f"{verdict}: {why}")
+        # exit 0 = publish, 3 = nothing changed, 1 = stopped for a person
+        sys.exit({"publish": 0, "skip": 3}.get(verdict, 1))
     elif a.cmd == "review":
         if a.rcmd == "list":
             for c in review.pending():
