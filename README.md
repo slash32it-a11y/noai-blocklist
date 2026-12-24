@@ -1,6 +1,6 @@
-# NoAI block list generator
+# AI Fence block list generator
 
-Produces a signed, versioned list of AI hosts, app IDs, path rules and OS policies that the NoAI app (and any DNS filter) can apply. Built to stay current and defensible: every entry has a vendor, a type, a source and a date; shared platform domains can never be blocked; new hosts wait in a review queue until a person approves them.
+Produces a signed, versioned list of AI hosts, app IDs, path rules and OS policies that the AI Fence app (and any DNS filter) can apply. Built to stay current and defensible: every entry has a vendor, a type, a source and a date; shared platform domains can never be blocked; new hosts wait in a review queue until a person approves them.
 
 ## Layout
 

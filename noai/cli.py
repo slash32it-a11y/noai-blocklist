@@ -9,7 +9,7 @@ from . import build as b, guard, review, sign
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="noai", description="NoAI block list generator")
+    ap = argparse.ArgumentParser(prog="noai", description="AI Fence block list generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     k = sub.add_parser("keygen", help="create the Ed25519 signing key pair in ./keys")
