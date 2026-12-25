@@ -1,0 +1,2 @@
+com.anthropic.claudefordesktop
+com.openai.chat
