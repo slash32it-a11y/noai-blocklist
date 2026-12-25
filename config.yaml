@@ -1,5 +1,5 @@
-list_name: NoAI block list
-publisher: Slash32
+list_name: AI Fence block list
+publisher: AI Fence
 homepage: https://aifence.ca
 
 # Community sources: pulled on every build, merged at tier "community" and tagged.

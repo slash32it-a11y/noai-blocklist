@@ -196,10 +196,10 @@ def build(config_path: str = "config.yaml", data_dir: str = "data", do_resolve: 
     by_tier = Counter(e.tier for e in all_entries)
     by_type = Counter(e.type for e in all_entries)
     payload = {
-        "name": cfg.get("list_name", "NoAI block list"),
+        "name": cfg.get("list_name", "AI Fence block list"),
         "publisher": cfg.get("publisher", ""),
         "homepage": cfg.get("homepage", ""),
-        "license": "CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/ — credit: NoAI block list by Slash32, https://aifence.ca",
+        "license": "CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/ — credit: AI Fence block list, https://aifence.ca",
         "generator_version": __version__,
         "version": datetime.now(timezone.utc).strftime("%Y.%m.%d.%H%M"),
         "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -242,7 +242,7 @@ def export(payload: dict, out_dir: str = "dist", sign_it: bool = True) -> list[P
         doms = sorted({e["domain"] for e in sel})
         hdr = (f"# {payload['name']} — profile {name} — v{payload['version']}\n"
                f"# {len(doms)} domains. Verify against blocklist.json signature before use.\n"
-               f"# Licence: CC BY-NC-SA 4.0 (non-commercial, credit 'NoAI block list by Slash32, https://aifence.ca'). Commercial use: hello@aifence.ca\n")
+               f"# Licence: CC BY-NC-SA 4.0 (non-commercial, credit 'AI Fence block list, https://aifence.ca'). Commercial use: hello@aifence.ca\n")
         (out / f"{name}.domains.txt").write_text(hdr + "\n".join(doms) + "\n")
         (out / f"{name}.hosts").write_text(hdr + "".join(f"0.0.0.0 {d}\n" for d in doms))
         # Pi-hole / AdGuard / NextDNS denylist (wildcard style)
