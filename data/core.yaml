@@ -267,6 +267,13 @@ vendors:
     source: vendor-site
     added: 2026-12-02
 
+  - vendor: chaGPT (Creator Hyper Animator GPT)
+    type: video
+    domains: [chagpt.com]
+    source: vendor-site
+    added: 2026-12-27
+    note: Image-to-video generator on a look-alike of chatgpt.com. Reported from a device test on 27 Dec 2026.
+
   - vendor: Kling
     type: video
     domains: [klingai.com, kling.ai]
