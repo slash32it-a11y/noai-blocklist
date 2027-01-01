@@ -1,0 +1,2 @@
+/usr/bin/ollama
+/usr/local/bin/ollama
