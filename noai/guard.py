@@ -38,11 +38,18 @@ def _reviewed(payload: dict) -> str:
     }, sort_keys=True)
 
 
+def sources_down(payload: dict) -> list[str]:
+    """The community sources that did not answer for this build. A build made while one is down has none of that
+    source's hosts, so publishing it drops them from every device (this happened on 27 Dec 2026: a push published
+    while the source answered 503, and the list went out with no community hosts at all)."""
+    return sorted(k for k, v in (payload.get("sources") or {}).items() if not v.get("ok"))
+
+
 def check(new: dict, old: dict, max_added: int = MAX_ADDED, max_removed: int = MAX_REMOVED) -> tuple[str, str]:
     """Returns ("publish" | "skip" | "stop", why)."""
-    failed = [k for k, v in (new.get("sources") or {}).items() if not v.get("ok")]
+    failed = sources_down(new)
     if failed:
-        return "stop", f"community source did not answer: {', '.join(sorted(failed))}"
+        return "stop", f"community source did not answer: {', '.join(failed)}"
     if not (new.get("sources") or {}) and _community(old):
         return "stop", "the build has no community sources but the published list has community hosts"
     if _reviewed(new) != _reviewed(old):

@@ -26,7 +26,8 @@ def main(argv=None):
 
     g = sub.add_parser("guard", help="daily publish: is this build safe to publish without a person looking?")
     g.add_argument("new", help="the build's blocklist.payload.json")
-    g.add_argument("old", help="the published blocklist.payload.json")
+    g.add_argument("old", nargs="?", help="the published blocklist.payload.json. Left out (a push or a manual run): "
+                                          "only checks that every community source answered")
 
     r = sub.add_parser("review", help="manage the candidate queue")
     rs = r.add_subparsers(dest="rcmd", required=True)
@@ -58,6 +59,11 @@ def main(argv=None):
         print("signature OK" if ok else "SIGNATURE INVALID")
         sys.exit(0 if ok else 1)
     elif a.cmd == "guard":
+        if not a.old:
+            down = guard.sources_down(json.load(open(a.new)))
+            print(f"stop: community source did not answer: {', '.join(down)}. Nothing is published. Run it again later." if down
+                  else "ok: every community source answered")
+            sys.exit(1 if down else 0)
         verdict, why = guard.check(json.load(open(a.new)), json.load(open(a.old)))
         print(f"{verdict}: {why}")
         # exit 0 = publish, 3 = nothing changed, 1 = stopped for a person
