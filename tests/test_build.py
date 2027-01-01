@@ -174,3 +174,20 @@ def test_guard_stops_when_reviewed_content_differs():
 
 def test_guard_stops_without_sources_when_the_published_list_has_community_hosts():
     assert guard.check(_pl([], sources={}), _pl(["a.example"]))[0] == "stop"
+
+
+def test_sources_down_names_the_source_that_did_not_answer():
+    assert guard.sources_down(_pl(["a.example"])) == []
+    assert guard.sources_down(_pl([], sources={"src": {"ok": False, "error": "HTTP Error 503"}, "b": {"ok": True}})) == ["src"]
+    assert guard.sources_down({"entries": []}) == []
+
+
+def test_guard_command_without_a_published_list_checks_the_sources_only(tmp_path):
+    import subprocess, sys
+    up, down = tmp_path / "up.json", tmp_path / "down.json"
+    up.write_text(json.dumps(_pl(["a.example"])))
+    down.write_text(json.dumps(_pl([], sources={"src": {"ok": False, "error": "HTTP Error 503"}})))
+    run = lambda f: subprocess.run([sys.executable, "-m", "noai", "guard", str(f)], capture_output=True, text=True)
+    assert run(up).returncode == 0
+    r = run(down)
+    assert r.returncode == 1 and "did not answer: src" in r.stdout

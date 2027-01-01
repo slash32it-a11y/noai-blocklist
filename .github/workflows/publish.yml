@@ -34,6 +34,11 @@ jobs:
           chmod 600 keys/noai_signing.key
       - run: python -m noai build --out dist
       - run: python -m noai verify dist/blocklist.json
+      # 27 Dec 2026: a push published while the community source answered 503, and the list went out with no
+      # community hosts. A push or a manual run now stops instead, like the daily run always did.
+      - name: "Push or manual run: every community source must have answered"
+        if: github.event_name != 'schedule'
+        run: python -m noai guard dist/blocklist.payload.json | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
       - name: "Daily run: publish only a small change to community hosts"
         id: guard
         if: github.event_name == 'schedule'
